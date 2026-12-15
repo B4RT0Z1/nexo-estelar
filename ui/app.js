@@ -37,7 +37,7 @@ function render(){
  body.replaceChildren()
  $('refresh').textContent=page==='home'&&state.connected?L.update:L.refresh
  $('refresh').onclick=()=>run(page==='home'&&state.connected?'update':'state')
- $('status').textContent=busy?t('Procesando…','Processando…'):notice||t('Edición comunitaria · Beta 0.1.1','Edição comunitária · Beta 0.1.1')
+ $('status').textContent=busy?t('Procesando…','Processando…'):notice||t('Edición comunitaria · Beta 0.2.0','Edição comunitária · Beta 0.2.0')
  $('status').className=notice?'warn':''
  $('tag').textContent=page==='home'?'SWTOR   /   STEAM   +   WINDOWS':page==='camera'?'ÓRBITA   /   F8':'NEXO ESTELAR   /   '+t('COMUNIDAD','COMUNIDADE')
  $('title').textContent=page==='home'?t('Idioma del juego','Idioma do jogo'):page==='camera'?L.camera:t('Apoyá el proyecto','Apoie o projeto')
@@ -68,7 +68,7 @@ function render(){
   }
   element('p',t('Asigná Shift + T a seleccionar al enemigo del centro y pulsá la rueda para usarlo. Cerrá otras cámaras antes de iniciar.','Atribua Shift + T ao alvo no centro e pressione a roda para usar. Feche outras câmeras antes de iniciar.'),'info',body)
   const foot=element('div','','actions',body);btn(foot,L.start,()=>run('camera'),'primary')
-  element('p','AutoHotkey 2.0.34 · '+t('Herramienta externa no oficial','Ferramenta externa não oficial'),'',foot)
+  element('p','Órbita · Nexo Estelar · '+t('Herramienta externa no oficial','Ferramenta externa não oficial'),'',foot)
  }else{
   element('h2',t('Formas de colaboración','Formas de contribuir'),'',body)
   for(let [k,n] of [['paypal','PayPal'],['bank',t('Transferencia · ARS','Transferência · ARS')],['pix','Pix · Brasil']]){

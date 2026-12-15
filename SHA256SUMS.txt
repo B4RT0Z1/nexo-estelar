@@ -1,3 +1,3 @@
-be9a158c3b810a6351ec68789a7fae783831a79639bc50c66721853a4b3a3380  Nexo-Estelar-0.1.1-Windows.exe
-77e00e58bf37d0c8d91e051eaaa10ee4b82aa9835c5b42a3f68c75d51d4ddde7  Nexo-Traductor-0.1.1-Windows.exe
-636b6233c598776937857ae56731553a1a984db407e598d723d9d12f3e22fcb3  Orbita-Windows.zip
+0b9f5990674ee8efe57681cd7fa9a1d4e54ae61cf5fd1c5c3e5d867943523bf3  Nexo-Estelar-0.2.0-Windows.exe
+f204eaa1c4bb0174d2a65820a9e3ef1eed57cad2dba28209698218c15e55aa09  Nexo-Traductor-0.2.0-Windows.exe
+3b6bd7f1a0c744d83caa903e0a48e1cf2273ccdd7778fdbd9a79c816dfaab7ff  Orbita-0.2.0-Windows.zip

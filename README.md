@@ -4,21 +4,21 @@
 
 Herramientas gratuitas para jugar a *Star Wars: The Old Republic* en Windows x64 con Steam. Podés usar la cámara Órbita, el traductor o los dos.
 
-> **Beta 0.1.1** · El traductor incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
+> **Beta 0.2.0** · El traductor incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
 
 ![Vista de la beta con una biblioteca de Steam de ejemplo](vista.png)
 
 ## Elegí una descarga
 
-Descargá una de las tres opciones de la [beta 0.1.1](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.1.1-beta.1). También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
+Descargá una de las tres opciones de la [beta 0.2.0](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.2.0-beta.1). También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
 
 | Quiero usar | Archivo | Primer paso |
 | --- | --- | --- |
-| Traductor y cámara opcional | [Nexo-Estelar-0.1.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Nexo-Estelar-0.1.1-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
-| Solo el traductor | [Nexo-Traductor-0.1.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Nexo-Traductor-0.1.1-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
-| Solo Órbita | [Orbita-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Orbita-Windows.zip) | Extraé todo y abrí `Iniciar Orbita.cmd` dentro de la carpeta. |
+| Traductor y cámara opcional | [Nexo-Estelar-0.2.0-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.0-beta.1/Nexo-Estelar-0.2.0-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
+| Solo el traductor | [Nexo-Traductor-0.2.0-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.0-beta.1/Nexo-Traductor-0.2.0-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
+| Solo Órbita | [Orbita-0.2.0-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.0-beta.1/Orbita-0.2.0-Windows.zip) | Extraé todo y abrí `Orbita.exe` dentro de la carpeta. |
 
-Los instaladores de prueba carecen de firma de Windows. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
+La beta no tiene firma de Windows. Mantené el antivirus activo. Si hay una detección, no ejecutes el archivo ni crees una excepción. Informá la alerta en soporte. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
 
 ## Aplicar y quitar el idioma
 
@@ -31,7 +31,9 @@ Los instaladores de prueba carecen de firma de Windows. Verificá su procedencia
 
 ## Jugar con Órbita
 
-Cerrá otras cámaras. En la edición completa, elegí **Cámara Órbita → Iniciar Órbita**. En la versión independiente, usá el archivo CMD. En SWTOR, elegí pantalla completa en ventana. Asigná **Shift + T** a seleccionar el enemigo del centro y **1** a la primera habilidad. Órbita deja tus atajos intactos.
+**Detalle conocido de la beta** · La flecha puede verse un instante al entrar y salir de la vista libre. Si te molesta, podés usar [Órbita clásica 0.1.1](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Orbita-Windows.zip). Cerrá la otra cámara, extraé el ZIP y abrí `Iniciar Orbita.cmd`.
+
+Órbita usa el motor propio de Nexo Estelar para Windows 10/11 x64 con .NET Framework 4.8. Cerrá otras cámaras con Ctrl + F12. En la edición completa, elegí **Cámara Órbita → Iniciar Órbita**. En la versión independiente, abrí `Orbita.exe`. En SWTOR, elegí pantalla completa en ventana. Asigná **Shift + T** a seleccionar el enemigo del centro y **1** a la primera habilidad. Órbita deja tus atajos intactos.
 
 | Control | Acción |
 | --- | --- |

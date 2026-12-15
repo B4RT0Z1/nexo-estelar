@@ -48,9 +48,9 @@ app.whenReady().then(()=>{
       }else if(action==='camera'){
         if(cfg.camera===false)throw Error('cameraError')
         const base=app.isPackaged?path.join(process.resourcesPath,'camera'):path.join(__dirname,'camera')
-        const exe=path.join(base,'AutoHotkey64.exe')
-        if(!fs.existsSync(exe)||require('./compiler.cjs').sha(fs.readFileSync(exe))!=='30305c37179b77b78ab05020df4948bcc7e1956065774cffbb5820a4ca8a8479')throw Error('cameraError')
-        const child=cp.spawn(exe,[path.join(base,'Orbita.ahk')],{cwd:base,detached:true,stdio:'ignore'})
+        const exe=path.join(base,'Orbita.exe')
+        if(!fs.existsSync(exe)||(app.isPackaged && require('./compiler.cjs').sha(fs.readFileSync(exe))!==cfg.cameraSha))throw Error('cameraError')
+        const child=cp.spawn(exe,[],{cwd:base,detached:true,stdio:'ignore'})
         await new Promise((resolve,reject)=>{child.once('error',reject);child.once('spawn',resolve)})
         child.unref();msg='started'
       }else if(action==='paypal'){

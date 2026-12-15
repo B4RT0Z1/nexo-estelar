@@ -11,7 +11,7 @@ private/
 *.jsonl
 !packs/*.jsonl
 
-camera/AutoHotkey64.exe
+camera/Orbita.exe
 camera/license.txt
 *.nexo
 !release/es-419.nexo

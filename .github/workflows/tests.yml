@@ -15,3 +15,4 @@ jobs:
       - run: node --test test/core.test.cjs
 
       - run: ./discord/Prueba.ps1
+      - run: ./camera/Compilar.cmd

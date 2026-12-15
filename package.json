@@ -3,13 +3,13 @@
   "productName": "Nexo Estelar",
   "description": "Gestor comunitario de idiomas para SWTOR en Steam",
   "author": "Nexo Estelar",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "main": "main.cjs",
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "start": "electron .",
-    "dist": "electron-builder --win nsis --x64 --publish never"
+    "dist": "node tools/build.cjs suite"
   },
   "devDependencies": {
     "electron": "43.0.0",
@@ -38,7 +38,12 @@
     "extraResources": [
       {
         "from": "camera",
-        "to": "camera"
+        "to": "camera",
+        "filter": [
+          "Orbita.exe",
+          "LICENSE",
+          "LEEME.md"
+        ]
       }
     ]
   }

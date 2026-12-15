@@ -7,12 +7,12 @@ npm.cmd ci
 node node_modules/electron/install.js
 node --test test/core.test.cjs
 node tools/build.cjs translator
-.\tools\get-camera.ps1
+.\camera\Compilar.cmd
 node tools/build.cjs suite
-Compress-Archive -Path camera -DestinationPath dist/Orbita-Windows.zip
+Compress-Archive -Path camera -DestinationPath dist/Orbita-0.2.0-Windows.zip
 ~~~
 
-Las ediciones se generan por separado en dist. El script de cámara descarga AutoHotkey 2.0.34 y comprueba el SHA-256 antes de extraer el motor y su licencia. Mantené la licencia junto al motor. Antes de distribuir, revisá las obligaciones de la [GPL y el código fuente correspondiente](https://github.com/AutoHotkey/AutoHotkey/tree/v2.0.34). El ZIP de código no lleva ese ejecutable.
+Las ediciones se generan por separado en dist. El motor de Órbita se compila desde camera/src/Orbita.cs con el compilador de .NET Framework de Windows. Compilar.cmd ejecuta las pruebas internas. La edición completa registra la huella SHA-256 del motor en el paquete y la comprueba antes de iniciarlo. El archivo Orbita.exe no se guarda en Git.
 
 ## Actualizaciones y mantenimiento
 
