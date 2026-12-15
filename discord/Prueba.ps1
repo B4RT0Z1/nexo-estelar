@@ -1,23 +1,32 @@
-# Simulación sin acceso a red ni a credenciales. Se comprueba también una segunda ejecución.
+# Simula la API, el ingreso de una clave ficticia y dos ejecuciones completas sin red.
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'Configurar.ps1')
-$Aplicar=$true
-$guild=@{roles=@()}
-$list=[Collections.Generic.List[object]]::new()
-function Invoke-NexoDiscord([string]$Ruta, $Datos) {
-    if ($Ruta -notin @('/channels','/roles') -or !$Datos.name) { throw 'Solicitud inesperada' }
-    $Datos.id=[string]($list.Count + 10)
-    if ($Ruta -eq '/roles') {
-        if ($Datos.permissions -ne '0') { throw 'Permiso inesperado' }
-        $guild.roles += $Datos
-    }
-    $list.Add($Datos)
-    return $Datos
+$roles = [Collections.Generic.List[object]]::new()
+$items = [Collections.Generic.List[object]]::new()
+$server = '1582491871660220428'
+function Read-Host($Prompt,[switch]$AsSecureString) {
+    if ($AsSecureString) { return [Security.SecureString]::new() }
+    return 'CREAR'
 }
-New-NexoLayout
-$existing = @($list | Where-Object { $_.Contains('type') })
-if ($existing.Count -ne 18 -or $guild.roles.Count -ne 8) { throw 'Estructura incompleta' }
-if (@($existing | Where-Object { $_.permission_overwrites -and $_.permission_overwrites[0].deny -eq '377957124096' -and $_.type -eq 0 } -ErrorAction SilentlyContinue).Count -ne 3) { throw 'Revisar permisos' }
-New-NexoLayout
-if ($list.Count -ne 26) { throw 'Duplicados' }
+function Invoke-RestMethod($Uri,$Method,$Body,$ContentType,$Headers,$MaximumRedirection,$TimeoutSec) {
+    $base = "https://discord.com/api/v10/guilds/$server"
+    if ($Method -eq 'Get') {
+        if ($Uri -eq 'https://discord.com/api/v10/users/@me') { return @{bot=$true;id='1582492880847773818'} }
+        if ($Uri -eq $base) { return @{id=$server;name='SWTOR: Nexo Estelar';roles=$roles.ToArray()} }
+        if ($Uri -eq "$base/channels") { return ,$items.ToArray() }
+    }
+    if ($Method -ne 'Post' -or $Uri -notin @("$base/roles","$base/channels")) { throw 'Solicitud inesperada' }
+    $data = [Text.Encoding]::UTF8.GetString($Body) | ConvertFrom-Json -AsHashtable
+    $data.id = [string]($items.Count + $roles.Count + 10)
+    if ($Uri -eq "$base/roles") {
+        if ($data.permissions -ne '0') { throw 'Permiso inesperado' }
+        $roles.Add($data)
+    } else {
+        $items.Add($data)
+    }
+    return $data
+}
+foreach ($run in 1,2) {
+    $result = & (Join-Path $PSScriptRoot 'Configurar.ps1') -Aplicar
+    if ($result -ne 'NEXO_OK' -or $items.Count -ne 18 -or $roles.Count -ne 8) { throw 'Estructura incompleta o duplicada' }
+}
 Write-Host 'Simulación correcta sin duplicados.'

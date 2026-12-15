@@ -1,4 +1,4 @@
-param([switch]$Aplicar, [string]$ServerId = '1582491871660220428')
+param([switch]$Aplicar, [string]$ServerId = '1582491871660220428', [string]$ApplicationId = '1582492880847773818')
 # El ID identifica al servidor público de la invitación, sin credenciales.
 $roleNames = 'Español LATAM','Português BR','Imperio / Império','República','Líder de clan / guilda','Desarrollo / Dev','Traducción / Tradução','Pruebas / Testes'
 $ErrorActionPreference = 'Stop'
@@ -28,7 +28,7 @@ $plan = [ordered]@{
 }
 function Invoke-NexoDiscord([string]$Ruta, $Datos) {
     $options = @{
-        Uri = "https://discord.com/api/v10/guilds/$serverId$Ruta"
+        Uri = $(if ($Ruta -eq '/users/@me') { 'https://discord.com/api/v10/users/@me' } else { "https://discord.com/api/v10/guilds/$serverId$Ruta" })
         Headers = $auth
         MaximumRedirection = 0
         TimeoutSec = 25
@@ -97,6 +97,8 @@ if ($serverId -notmatch '^[0-9]{17,20}$') { throw 'El ID debe ser numérico.' }
 $key = Read-Host 'Token temporal del BOT de Discord (entrada oculta)' -AsSecureString
 try {
     $auth = @{Authorization='Bot ' + ([Net.NetworkCredential]::new('', $key)).Password.Trim()}
+    $identity = Invoke-NexoDiscord '/users/@me'
+    if (!$identity.bot -or $identity.id -ne $ApplicationId) { throw 'El bot no corresponde al Application ID indicado.' }
     $guild = Invoke-NexoDiscord ''
     if ($guild.id -ne $serverId -or $guild.name -notin @('SWTOR: Nexo Estelar','Nexo Estelar')) { throw 'Servidor inesperado. Verificá el ID y el nombre.' }
     $existing = @(Invoke-NexoDiscord '/channels' | ForEach-Object { $_ })
@@ -105,6 +107,24 @@ try {
     Write-Host 'Se crearán hasta 8 roles sin privilegios, 4 categorías, 10 canales de texto y 4 de voz. No se enviarán mensajes ni se editarán los canales existentes.'
     if ((Read-Host 'Escribí CREAR para continuar') -ceq 'CREAR') {
         New-NexoLayout
+        $updated = Invoke-NexoDiscord ''
+        $channels = Invoke-NexoDiscord '/channels'
+        foreach ($role in $roleNames) {
+            if ($updated.roles.name -notcontains $role) { throw "Revisá el rol $role" }
+        }
+        foreach ($category in $plan.Keys) {
+            $parent = @($channels | Where-Object { $_.name -eq $category -and $_.type -eq 4 })
+            if ($parent.Count -ne 1) { throw "Revisá la categoría $category" }
+            foreach ($name in $plan[$category].Keys) {
+                $found = @($channels | Where-Object { $_.parent_id -eq $parent[0].id -and $_.name -eq $name })
+                if ($found.Count -ne 1) { throw "Revisá el canal $name" }
+                if ($category.StartsWith('01')) {
+                    $lock = @($found[0].permission_overwrites | Where-Object { $_.id -eq $ServerId -and ([long]$_.deny -band 377957124096L) -eq 377957124096L })
+                    if (!$lock.Count) { throw "Revisá la lectura de $name para @everyone" }
+                }
+            }
+        }
+        Write-Output 'NEXO_OK'
         Write-Host 'Listo. Revisá los canales y retirá el bot temporal del servidor.'
     }
 } finally {
