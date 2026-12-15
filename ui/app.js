@@ -37,7 +37,7 @@ function render(){
  body.replaceChildren()
  $('refresh').textContent=page==='home'&&state.connected?L.update:L.refresh
  $('refresh').onclick=()=>run(page==='home'&&state.connected?'update':'state')
- $('status').textContent=busy?t('Procesando…','Processando…'):notice||t('Edición comunitaria · Beta 0.2.0','Edição comunitária · Beta 0.2.0')
+ $('status').textContent=busy?t('Procesando…','Processando…'):notice||t('Edición comunitaria · 0.2.1','Edição comunitária · 0.2.1')
  $('status').className=notice?'warn':''
  $('tag').textContent=page==='home'?'SWTOR   /   STEAM   +   WINDOWS':page==='camera'?'ÓRBITA   /   F8':'NEXO ESTELAR   /   '+t('COMUNIDAD','COMUNIDADE')
  $('title').textContent=page==='home'?t('Idioma del juego','Idioma do jogo'):page==='camera'?L.camera:t('Apoyá el proyecto','Apoie o projeto')

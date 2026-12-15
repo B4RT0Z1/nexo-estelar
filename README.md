@@ -4,21 +4,21 @@
 
 Herramientas gratuitas para jugar a *Star Wars: The Old Republic* en Windows x64 con Steam. Podés usar la cámara Órbita, el traductor o los dos.
 
-> **Beta 0.2.0** · El traductor incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
+> **Nexo Estelar 0.2.1** · El traductor en beta incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
 
-![Vista de la beta con una biblioteca de Steam de ejemplo](vista.png)
+![Vista de la aplicación con una biblioteca de Steam de ejemplo](vista.png)
 
 ## Elegí una descarga
 
-Descargá una de las tres opciones de la [beta 0.2.0](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.2.0-beta.1). También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
+Descargá una de las tres opciones de la [versión 0.2.1](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.2.1). También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
 
 | Quiero usar | Archivo | Primer paso |
 | --- | --- | --- |
-| Traductor y cámara opcional | [Nexo-Estelar-0.2.0-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.0-beta.1/Nexo-Estelar-0.2.0-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
-| Solo el traductor | [Nexo-Traductor-0.2.0-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.0-beta.1/Nexo-Traductor-0.2.0-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
-| Solo Órbita | [Orbita-0.2.0-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.0-beta.1/Orbita-0.2.0-Windows.zip) | Extraé todo y abrí `Orbita.exe` dentro de la carpeta. |
+| Traductor y cámara opcional | [Nexo-Estelar-0.2.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Nexo-Estelar-0.2.1-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
+| Solo el traductor | [Nexo-Traductor-0.2.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Nexo-Traductor-0.2.1-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
+| Solo Órbita | [Orbita-0.2.1-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-0.2.1-Windows.zip) | Extraé todo y abrí `Orbita.exe` dentro de la carpeta. |
 
-La beta no tiene firma de Windows. Mantené el antivirus activo. Si hay una detección, no ejecutes el archivo ni crees una excepción. Informá la alerta en soporte. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
+Esta versión no tiene firma de Windows. Mantené el antivirus activo. Si hay una detección, no ejecutes el archivo ni crees una excepción. Informá la alerta en soporte. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
 
 ## Aplicar y quitar el idioma
 
@@ -31,7 +31,9 @@ La beta no tiene firma de Windows. Mantené el antivirus activo. Si hay una dete
 
 ## Jugar con Órbita
 
-**Detalle conocido de la beta** · La flecha puede verse un instante al entrar y salir de la vista libre. Si te molesta, podés usar [Órbita clásica 0.1.1](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Orbita-Windows.zip). Cerrá la otra cámara, extraé el ZIP y abrí `Iniciar Orbita.cmd`.
+[Descargá el perfil de 24 teclas y dos barras](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-Controles-0.2.1.zip) y seguí la [guía de configuración](controles/README.md). El diseño de la interfaz es opcional. Guardá tus perfiles actuales antes de aplicar los nuevos.
+
+El paquete 0.2.1 incluye la cámara elegida en las pruebas de juego. Para conservar el archivo exacto, Orbita.exe mantiene la versión interna 0.2.0.0. Consultá la [huella del ejecutable](camera/LEEME.md). Puede verse brevemente el puntero al cambiar de vista.
 
 Órbita usa el motor propio de Nexo Estelar para Windows 10/11 x64 con .NET Framework 4.8. Cerrá otras cámaras con Ctrl + F12. En la edición completa, elegí **Cámara Órbita → Iniciar Órbita**. En la versión independiente, abrí `Orbita.exe`. En SWTOR, elegí pantalla completa en ventana. Asigná **Shift + T** a seleccionar el enemigo del centro y **1** a la primera habilidad. Órbita deja tus atajos intactos.
 
@@ -50,7 +52,7 @@ La beta no tiene firma de Windows. Mantené el antivirus activo. Si hay una dete
 
 En [Discord](https://discord.gg/MxvPc3C4P) podés buscar grupo, presentar tu clan y ayudar con las traducciones. Para reportar errores incluí versión, idioma y pasos para reproducirlos. Ocultá datos personales. [Guía de organización del servidor](discord/README.md).
 
-Esta beta trabaja con paquetes locales. El [proceso de actualización](MANTENIMIENTO.md) separa los textos nuevos o cambiados, permite preparar borradores y requiere revisión. Activar las descargas firmadas requiere configurar la clave pública y un canal accesible. Una versión desconocida del juego bloquea la aplicación del parche.
+El traductor trabaja con paquetes locales. El [proceso de actualización](MANTENIMIENTO.md) separa los textos nuevos o cambiados, permite preparar borradores y requiere revisión. Activar las descargas firmadas requiere configurar la clave pública y un canal accesible. Una versión desconocida del juego bloquea la aplicación del parche.
 
 ## Apoyar el proyecto
 

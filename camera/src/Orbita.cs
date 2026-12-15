@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Órbita 0.2.0 beta. Independent Windows camera controller for Nexo Estelar.
+// Órbita 0.2.0 preview. Independent Windows camera controller for Nexo Estelar.
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -19,7 +19,6 @@ namespace NexoEstelar {
         public Camera(){ Stop(); }
         public void Stop(){ State=Mode.Off; Armed=true; stable=drift=0; }
         public void Center(long time) { State=Mode.Centering; due=time+55; stable=drift=0; }
-        public void Captured(long time){State=Mode.Aim; due=time+320;}
         public void Tick(long time,bool focused,bool alt,bool right,bool dragging,bool lost){
             if (!focused){Stop();return;}
             if(State==Mode.Off) return;
@@ -27,7 +26,7 @@ namespace NexoEstelar {
             if(right){State=Mode.Look;return;}
             if(State==Mode.Look || State==Mode.Menu){Center(time);return;}
             if(State==Mode.Centering){
-                if(time>=due) Captured(time);
+                if(time>=due){ State=Mode.Aim; due=time+320; }
                 return;
             }
             if(time<due || dragging){drift=stable=0;return;}
@@ -49,13 +48,8 @@ namespace NexoEstelar {
             if(a.State!=Mode.Aim)return false;
             a.Tick(80,true,false,true,false,false);
             if(a.State!=Mode.Look)return false;
-            a.Tick(81,true,false,true,false,true);
-            a.Tick(85,true,false,true,false,true);
-            if(a.State!=Mode.Look)return false;
             a.Tick(90,true,false,false,false,false);
             if(a.State!=Mode.Centering)return false;
-            a.Captured(90);
-            if(a.State!=Mode.Aim)return false;
             a.Tick(150,true,false,false,false,false);
             a.Tick(500,true,false,false,false,true);
             a.Tick(661,true,false,false,false,true);
@@ -88,12 +82,6 @@ namespace NexoEstelar {
             get{ CreateParams p=base.CreateParams;p.ExStyle|=0x080800A0;return p; }
         }
         protected override bool ShowWithoutActivation {get{return true;}}
-        // A sight must not assign the system arrow when the game retakes capture.
-        protected override void WndProc(ref Message m){
-            if(m.Msg==0x20){m.Result=(IntPtr)1;return;}
-            if(m.Msg==0x84){m.Result=(IntPtr)(-1);return;}
-            base.WndProc(ref m);
-        }
         protected override void OnPaint(PaintEventArgs e){
             e.Graphics.Clear(Color.FromArgb(3,20,32));
             using(Brush cyan=new SolidBrush(Color.FromArgb(88,234,220)))
@@ -112,19 +100,7 @@ namespace NexoEstelar {
         [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr hwnd,out Rect r);
         [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr hwnd, ref Point p);
         [DllImport("user32.dll")] static extern bool GetCursorInfo(ref CursorInfo info);
-        [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
-        static int Absolute(int offset,int length){
-            return Math.Max(0,Math.Min(65535,(int)((offset*65536L+32768)/length)));
-        }
-        static Input CenterMove(Point p){
-            int w=GetSystemMetrics(78),h=GetSystemMetrics(79);
-            if(w<=0 || h<=0)throw new InvalidOperationException();
-            int x=Absolute(p.X-GetSystemMetrics(76),w),y=Absolute(p.Y-GetSystemMetrics(77),h);
-            Input move=Input.Flags(0xC001);move.Mouse.X=x;move.Mouse.Y=y;return move;
-        }
-        static void MoveTo(Point p){
-            MouseInput v=CenterMove(p).Mouse;mouse_event(v.Flags,v.X,v.Y,0,UIntPtr.Zero);
-        }
+        [DllImport("user32.dll")] static extern bool SetCursorPos(int x,int y);
         [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
         [DllImport("user32.dll")] static extern void mouse_event(uint flags,int x,int y,uint data,UIntPtr extra);
         [DllImport("user32.dll")] static extern void keybd_event(byte key,byte scan,uint flags,UIntPtr extra);
@@ -143,35 +119,6 @@ namespace NexoEstelar {
         Mode applied;
         bool f8,f7,right,left,middle;
         Point lastCenter;
-        bool verifyCapture;
-        long capturedAt;
-        [StructLayout(LayoutKind.Sequential)]
-        struct MouseInput {
-            public int X,Y;
-            public uint Data,Flags,Time;
-            public UIntPtr Extra;
-        }
-        [StructLayout(LayoutKind.Sequential)]
-        struct Input {
-            public uint Type;
-            public MouseInput Mouse;
-            public static Input Flags(uint flag) {
-                Input i=new Input();
-                i.Mouse.Flags=flag;
-                return i;
-            }
-        }
-        [DllImport("user32.dll")] static extern uint SendInput(uint count,Input[] events,int size);
-        static readonly Input[] StartLook={Input.Flags(0x10),Input.Flags(2)};
-        // Process the switch as soon as Windows has dispatched the physical button.
-        // The hook itself never waits for the game or sends another mouse event.
-        void SwitchView(bool held){
-            right=held;
-            if(dot.IsHandleCreated)dot.BeginInvoke(new MethodInvoker(RefreshCamera));
-        }
-        void RefreshCamera(){
-            try{Step();}catch{Off();}
-        }
         static bool Down(int k){return GetAsyncKeyState(k)<0;}
         static bool InSwtor(IntPtr window){
             if(window==IntPtr.Zero)return false;
@@ -193,11 +140,11 @@ namespace NexoEstelar {
                     bool free=Down(0xA4)||camera.State==Mode.Menu;
                     // Only consume the up event if this controller consumed its down.
                     if(m==0x202 && left){left=false;return (IntPtr)1;}
-                    if(m==0x205 && right){SwitchView(false);return (IntPtr)1;}
+                    if(m==0x205 && right){right=false;return (IntPtr)1;}
                     if(m==0x208 && middle){middle=false;return (IntPtr)1;}
                     if(!free){
                         if(m==0x201){left=true; ClickKey(0x31,false);return (IntPtr)1;}
-                        if(m==0x204){SwitchView(true);return (IntPtr)1;}
+                        if(m==0x204){right=true;return (IntPtr)1;}
                         if(m==0x207){middle=true;ClickKey(0x54,true);return (IntPtr)1;}
                     }
                 }
@@ -206,10 +153,10 @@ namespace NexoEstelar {
         }
         static void Button(uint code){mouse_event(code,0,0,0,UIntPtr.Zero);}
         void Release(){
-            dot.Hide();
             if(applied==Mode.Aim) Button(0x10);
             if(applied==Mode.Look) Button(4);
             applied=Mode.Off;
+            dot.Hide();
         }
         void Off(){
             game=IntPtr.Zero;
@@ -234,56 +181,19 @@ namespace NexoEstelar {
             Point p=new Point(r.R/2,r.B/2);
             if(!ClientToScreen(game,ref p)){Off();return;}
             CursorInfo ci=new CursorInfo();ci.Size=Marshal.SizeOf(typeof(CursorInfo));
-            bool visible=GetCursorInfo(ref ci)&&(ci.Flags&1)!=0;
-            bool lost=visible &&
+            bool lost=GetCursorInfo(ref ci)&&(ci.Flags&1)!=0 &&
                 (Math.Abs(ci.Pos.X-p.X)>12||Math.Abs(ci.Pos.Y-p.Y)>12);
             long now=clock.ElapsedMilliseconds;
             if(center || (applied==Mode.Aim && p!=lastCenter)) camera.Center(now);
             bool drag=left||middle||(camera.State==Mode.Menu&&(Down(1)||Down(2)));
             camera.Tick(now,true,Down(0xA4),right,drag,lost);
-            if(applied==camera.State){
-                if((applied==Mode.Aim||applied==Mode.Look) && verifyCapture && now-capturedAt>=55){
-                    verifyCapture=false;
-                    if(visible && !drag && GetForegroundWindow()==game && !Down(0xA4)){
-                        // An actual mouse drag makes SWTOR hide its cursor even when
-                        // the pointer was stationary at the instant free look ended.
-                        Point origin=applied==Mode.Aim?p:ci.Pos;
-                        if(!lost || applied==Mode.Aim){
-                            MoveTo(new Point(origin.X+1,origin.Y));
-                            MoveTo(origin);
-                        }
-                    }
-                }
-                return;
-            }
-            if(game!=GetForegroundWindow()){Off();return;}
-            if(camera.State==Mode.Look && applied==Mode.Aim){
-                // Send right-up and left-down in order with no movement in between.
-                dot.Hide();
-                if(GetForegroundWindow()!=game || SendInput(2,StartLook,Marshal.SizeOf(typeof(Input)))!=2){
-                    Off();return;
-                }
-                applied=Mode.Look;capturedAt=now;verifyCapture=true;
-                return;
-            }
-            if(applied==Mode.Look && camera.State==Mode.Centering){
-                // Return from free look without leaving the pointer unheld between frames.
-                Input[] restore={Input.Flags(4),CenterMove(p),Input.Flags(8)};
-                if(SendInput(3,restore,Marshal.SizeOf(typeof(Input)))!=3){Off();return;}
-                camera.Captured(now);applied=Mode.Aim;
-                capturedAt=now;verifyCapture=true;
-                lastCenter=p;dot.Location=new Point(p.X-5,p.Y-5);dot.Show();
-                return;
-            }
+            if(applied==camera.State)return;
             Release();
+            if(game!=GetForegroundWindow()){Off();return;}
             if(camera.State==Mode.Look)Button(2);
             if(camera.State==Mode.Aim){
-                MoveTo(p);
-                if(game!=GetForegroundWindow()){Off();return;}
-                Button(8);
-                applied=Mode.Aim;
-                capturedAt=now;verifyCapture=true;
-                lastCenter=p;dot.Location=new Point(p.X-5,p.Y-5);dot.Show();
+                if(!SetCursorPos(p.X,p.Y)){Off();return;}
+                lastCenter=p;dot.Location=new Point(p.X-5,p.Y-5);dot.Show();Button(8);
             }
             applied=camera.State;
         }
@@ -295,8 +205,7 @@ namespace NexoEstelar {
             tray.ContextMenuStrip.Items.Add("Pausar",null,delegate{ Off(); });
             tray.ContextMenuStrip.Items.Add("Salir / Sair",null,delegate{ ExitThread(); });
             tray.Visible=true;
-            IntPtr dotHandle=dot.Handle;
-            timer.Interval=15;timer.Tick+=delegate {RefreshCamera();};timer.Start();
+            timer.Interval=15;timer.Tick+=delegate {try{Step();}catch{Off();}};timer.Start();
             tray.ShowBalloonTip(3000,"Órbita · Nexo Estelar","F8 · Activar / Ativar    Ctrl+F12 · Salir / Sair",ToolTipIcon.Info);
         }
         protected override void ExitThreadCore(){ timer.Stop();Off();tray.Visible=false;base.ExitThreadCore(); }
@@ -305,7 +214,7 @@ namespace NexoEstelar {
             base.Dispose(disposing);
         }
         [STAThread] static int Main(string[] args){
-            if(args.Length==1&&args[0]=="--test") return Camera.Test() && Absolute(960,1920)==32785 && Absolute(0,1920)==17 && Marshal.SizeOf(typeof(Input))==40 && StartLook[0].Mouse.Flags==16 && StartLook[1].Mouse.Flags==2 ?0:1;
+            if(args.Length==1&&args[0]=="--test") return Camera.Test()?0:1;
             bool single;
             using(var mutex=new System.Threading.Mutex(true,@"Local\NexoEstelar.Orbita",out single)){
                 if(!single)return 0;

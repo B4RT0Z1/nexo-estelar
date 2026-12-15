@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $plan = [ordered]@{
     '01 · NEXO ESTELAR' = [ordered]@{
         'bienvenida-boas-vindas' = '¡Bienvenidos! Respeto, sin spam y con avisos de spoilers. Jugá en #busco-grupo o colaborá en #desarrollo-dev. · Boas-vindas! Respeito, sem spam e com avisos de spoilers. Encontre um grupo ou contribua com o projeto.'
-        'anuncios-avisos' = 'Versiones y novedades · Versões e novidades. Beta privada 0.1.1 · 41 textos por idioma.'
+        'anuncios-avisos' = 'Versiones y novedades · Versões e novidades. Nexo Estelar · ES / PT-BR.'
         'aportes-apoio' = 'Aportes voluntarios · Doações opcionais. Nunca pedimos dinero por mensaje privado. Nunca cobramos por mensagem privada.'
     }
     '02 · CANTINA' = [ordered]@{
