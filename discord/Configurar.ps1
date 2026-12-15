@@ -30,6 +30,7 @@ function Invoke-NexoDiscord([string]$Ruta, $Datos) {
     $options = @{
         Uri = $(if ($Ruta -eq '/users/@me') { 'https://discord.com/api/v10/users/@me' } else { "https://discord.com/api/v10/guilds/$serverId$Ruta" })
         Headers = $auth
+        UserAgent = 'DiscordBot (https://github.com/B4RT0Z1/nexo-estelar, 0.1.1)'
         MaximumRedirection = 0
         TimeoutSec = 25
         Method = 'Get'
@@ -42,7 +43,18 @@ function Invoke-NexoDiscord([string]$Ruta, $Datos) {
     for ($tryNumber=0; $tryNumber -lt 5; $tryNumber++) {
         try { return Invoke-RestMethod @options } catch {
             $code = [int]$_.Exception.Response.StatusCode
-            if ($code -ne 429) { throw "Error HTTP $code. Revisá el bot, el ID y los permisos. Podés volver a ejecutar el asistente." }
+            if ($code -ne 429) {
+                $apiCode = 0
+                try { $apiCode = [int](($_.ErrorDetails.Message | ConvertFrom-Json).code) } catch {}
+                $stage = switch ($Ruta) { '/users/@me' { 'identidad' } '/roles' { 'roles' } '/channels' { 'canales' } default { 'servidor' } }
+                $problem = "Error HTTP $code en $($options.Method) $stage (Discord $apiCode)"
+                if ($code -eq 403 -and $stage -ne 'identidad') {
+                    Write-Information $problem -InformationAction Continue
+                    Write-Host 'Verificá la autorización de la aplicación y los permisos de su rol en el servidor.'
+                    if ((Read-Host 'Cuando termines escribí REINTENTAR, o Enter para salir') -ceq 'REINTENTAR') { continue }
+                }
+                throw $problem
+            }
             $wait = 10
             try { $wait = [Math]::Max(1.0, [double](($_.ErrorDetails.Message | ConvertFrom-Json).retry_after)) } catch {}
             Start-Sleep -Seconds ([int][Math]::Ceiling($wait) + 1)
@@ -97,10 +109,13 @@ if ($serverId -notmatch '^[0-9]{17,20}$') { throw 'El ID debe ser numérico.' }
 $key = Read-Host 'Token temporal del BOT de Discord (entrada oculta)' -AsSecureString
 try {
     $auth = @{Authorization='Bot ' + ([Net.NetworkCredential]::new('', $key)).Password.Trim()}
+    Write-Host 'Comprobando la identidad del bot...'
     $identity = Invoke-NexoDiscord '/users/@me'
     if (!$identity.bot -or $identity.id -ne $ApplicationId) { throw 'El bot no corresponde al Application ID indicado.' }
+    Write-Host 'Comprobando el acceso del bot al servidor...'
     $guild = Invoke-NexoDiscord ''
     if ($guild.id -ne $serverId -or $guild.name -notin @('SWTOR: Nexo Estelar','Nexo Estelar')) { throw 'Servidor inesperado. Verificá el ID y el nombre.' }
+    Write-Host 'Consultando los canales...'
     $existing = @(Invoke-NexoDiscord '/channels' | ForEach-Object { $_ })
     if ($existing.Count -eq 1 -and $existing[0] -is [array]) { $existing = $existing[0] }
     Write-Host "Destino confirmado por Discord: $($guild.name) ($serverId)"
