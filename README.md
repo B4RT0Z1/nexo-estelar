@@ -4,19 +4,19 @@
 
 Herramientas gratuitas para jugar a *Star Wars: The Old Republic* en Windows x64 con Steam. Podés usar la cámara Órbita, el traductor o los dos.
 
-> **Beta privada 0.1.1** · El traductor incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
+> **Beta 0.1.1** · El traductor incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
 
 ![Vista de la beta con una biblioteca de Steam de ejemplo](vista.png)
 
 ## Elegí una descarga
 
-Buscá el archivo en [Releases](https://github.com/B4RT0Z1/nexo-estelar/releases) cuando esté disponible para tu cuenta. También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
+Descargá una de las tres opciones de la [beta 0.1.1](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.1.1-beta.1). También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
 
 | Quiero usar | Archivo | Primer paso |
 | --- | --- | --- |
-| Traductor y cámara opcional | `Nexo-Estelar-0.1.1-Windows.exe` | Ejecutá el instalador y abrí Nexo Estelar. |
-| Solo el traductor | `Nexo-Traductor-0.1.1-Windows.exe` | Abrí Nexo Traductor después de instalarlo. |
-| Solo Órbita | `Orbita-Windows.zip` | Extraé todo y abrí `Iniciar Orbita.cmd` dentro de la carpeta. |
+| Traductor y cámara opcional | [Nexo-Estelar-0.1.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Nexo-Estelar-0.1.1-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
+| Solo el traductor | [Nexo-Traductor-0.1.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Nexo-Traductor-0.1.1-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
+| Solo Órbita | [Orbita-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Orbita-Windows.zip) | Extraé todo y abrí `Iniciar Orbita.cmd` dentro de la carpeta. |
 
 Los instaladores de prueba carecen de firma de Windows. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
 

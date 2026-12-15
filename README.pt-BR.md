@@ -4,17 +4,17 @@
 
 Ferramentas gratuitas para *Star Wars: The Old Republic* na Steam para Windows x64.
 
-> **Beta privada 0.1.1** · São 41 textos de menu por idioma, em português brasileiro e espanhol latino-americano. O restante do jogo continua em inglês. As vozes são preservadas. Se já usa outra tradução, mantenha a instalação atual.
+> **Beta 0.1.1** · São 41 textos de menu por idioma, em português brasileiro e espanhol latino-americano. O restante do jogo continua em inglês. As vozes são preservadas. Se já usa outra tradução, mantenha a instalação atual.
 
 ## Instalação
 
-Escolha um arquivo nas [versões disponíveis](https://github.com/B4RT0Z1/nexo-estelar/releases) quando liberadas para sua conta. O ZIP do código-fonte precisa ser compilado.
+Escolha uma das três opções da [beta 0.1.1](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.1.1-beta.1). O ZIP do código-fonte precisa ser compilado.
 
 | Edição | Arquivo | Como abrir |
 | --- | --- | --- |
-| Tradutor e câmera opcional | `Nexo-Estelar-0.1.1-Windows.exe` | Execute o instalador e abra o Nexo Estelar. |
-| Só o tradutor | `Nexo-Traductor-0.1.1-Windows.exe` | Instale e abra o Nexo Traductor. |
-| Só a câmera | `Orbita-Windows.zip` | Extraia tudo e abra `Iniciar Orbita.cmd`. |
+| Tradutor e câmera opcional | [Nexo-Estelar-0.1.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Nexo-Estelar-0.1.1-Windows.exe) | Execute o instalador e abra o Nexo Estelar. |
+| Só o tradutor | [Nexo-Traductor-0.1.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Nexo-Traductor-0.1.1-Windows.exe) | Instale e abra o Nexo Traductor. |
+| Só a câmera | [Orbita-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.1.1-beta.1/Orbita-Windows.zip) | Extraia tudo e abra `Iniciar Orbita.cmd`. |
 
 Os instaladores de teste estão sem assinatura do Windows. Confira a origem e o [SHA-256](SHA256SUMS.txt). As ferramentas são independentes. Consulte o [contrato do SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar arquivos ou usar controles externos.
 

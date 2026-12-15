@@ -4,6 +4,8 @@
 
 ## Para quienes juegan
 
+Consultá **reglas-regras** antes de participar y **como-instalar** en Taller / Oficina para descargar la beta. Los mensajes están en español y portugués.
+
 - **charla-es** y **conversa-br** para presentarte. Indicá idioma, servidor y facción.
 - **busco-grupo** para partidas. Por ejemplo, «Star Forge · Imperio · historia · martes 21 h Argentina · faltan dos · voz opcional».
 - **clanes-guildas** para organizar un clan. Abrí un hilo con el nombre y agregá servidor, facción, idioma, horarios, requisitos y cómo contactar al grupo. La creación del gremio dentro del juego se coordina por separado.
