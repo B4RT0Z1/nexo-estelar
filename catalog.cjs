@@ -1,0 +1,48 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),z=require('node:zlib')
+const {sha,original}=require('./compiler.cjs')
+const languages=['es-419','pt-BR']
+const accept=(value,message)=>{if(!value)throw Error(message)}
+function sign(payload,key){
+  const data=z.gzipSync(JSON.stringify(payload))
+  return Buffer.concat([crypto.sign(null,data,key),data])
+}
+function verify(buf,key,locale){
+  accept(buf.length>64 && buf.length<120000000,'size')
+  const body=buf.subarray(64)
+  accept(crypto.createPublicKey(key).asymmetricKeyType==='ed25519' &&
+    crypto.verify(null,body,key,buf.subarray(0,64)),'signature')
+  const p=JSON.parse(z.gunzipSync(body,{maxOutputLength:410000000}))
+  accept(p.schema===1 && languages.includes(p.locale) && p.locale===locale,'language')
+  accept(p.source===original && Number.isSafeInteger(p.version) && p.version>1,'version')
+  accept(typeof p.text==='string' && /^[0-9a-f]{64}$/.test(p.output) && p.text.trim(),'format')
+  return p
+}
+function get(dir,cfg,locale){
+  accept(languages.includes(locale),'language')
+  const name=path.join(dir,locale+'.nexo')
+  if(fs.existsSync(name)&&cfg.publicKey)return verify(fs.readFileSync(name),cfg.publicKey,locale)
+  return {version:1,source:original,locale,text:fs.readFileSync(path.join(__dirname,'packs',locale+'.jsonl'),'utf8')}
+}
+async function update(dir,cfg,locale){
+  accept(languages.includes(locale),'language')
+  if(!cfg.repository || !cfg.publicKey)return 'offline'
+  accept(/^[\w-]+\/[\w.-]+$/.test(cfg.repository),'repo')
+  const file=path.join(dir,locale+'.nexo')
+  let url=new URL('https://github.com/'+cfg.repository+'/releases/latest/download/'+locale+'.nexo')
+  for(let n=0;n<4;n++){
+    accept(url.protocol==='https:' && ['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com'].includes(url.hostname),'host')
+    const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(30000)})
+    if(r.status>=300 && r.status<400){url=new URL(r.headers.get('location'),url);continue}
+    accept(r.ok,'network')
+    let size=0,blocks=[]
+    for await(const chunk of r.body){size+=chunk.length;accept(size<120000000,'size');blocks.push(chunk)}
+    const buf=Buffer.concat(blocks),p=verify(buf,cfg.publicKey,locale)
+    if(p.version<=get(dir,cfg,locale).version)return 'latest'
+    const tmp=file+'.'+crypto.randomUUID()
+    fs.writeFileSync(tmp,buf,{flag:'wx'})
+    fs.renameSync(tmp,file)
+    return 'downloaded'
+  }
+  throw Error('redirect')
+}
+module.exports={sign,verify,languages,get,update}

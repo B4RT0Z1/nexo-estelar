@@ -1,0 +1,45 @@
+{
+  "name": "nexo-estelar",
+  "productName": "Nexo Estelar",
+  "description": "Gestor comunitario de idiomas para SWTOR en Steam",
+  "author": "Nexo Estelar",
+  "version": "0.1.1",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "43.0.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.61.1"
+  },
+  "build": {
+    "appId": "community.nexoestelar.app",
+    "files": [
+      "*.cjs",
+      "ui/**/*",
+      "config.json",
+      "packs/*.jsonl",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "ui/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Nexo-Estelar-${version}-Windows.exe"
+    },
+    "extraResources": [
+      {
+        "from": "camera",
+        "to": "camera"
+      }
+    ]
+  }
+}

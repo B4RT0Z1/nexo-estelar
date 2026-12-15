@@ -1,0 +1,32 @@
+name: Validar y publicar idiomas
+on:
+  push:
+    tags: ['idiomas-v*']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test/*.test.cjs
+      - run: node tools/verify-release.cjs "$GITHUB_REF_NAME"
+  publicar:
+    needs: validar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    environment: idiomas
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Crear versión de idiomas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/es-419.nexo release/pt-BR.nexo --verify-tag --latest --title "$GITHUB_REF_NAME" --generate-notes

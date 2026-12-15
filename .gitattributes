@@ -1,0 +1,7 @@
+* text=auto
+*.jsonl text eol=lf
+*.nexo binary
+*.png binary
+*.ico binary
+*.cmd text eol=crlf
+*.ps1 text eol=lf

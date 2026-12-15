@@ -1,0 +1,42 @@
+# SWTOR: Nexo Estelar
+
+[Entrar al servidor / Entrar no servidor](https://discord.gg/MxvPc3C4P)
+
+## Para quienes juegan
+
+- **charla-es** y **conversa-br** para presentarte. Indicá idioma, servidor y facción.
+- **busco-grupo** para partidas. Por ejemplo, «Star Forge · Imperio · historia · martes 21 h Argentina · faltan dos · voz opcional».
+- **clanes-guildas** para organizar un clan. Abrí un hilo con el nombre y agregá servidor, facción, idioma, horarios, requisitos y cómo contactar al grupo. La creación del gremio dentro del juego se coordina por separado.
+- **Cantina** para charlar, dos salas para grupos de cuatro y una de dieciséis para operaciones.
+- **soporte-ajuda**, **traducciones-traducoes** y **desarrollo-dev** para reportar errores, revisar textos o proponer cambios.
+
+## Para quien administra el servidor
+
+El asistente opcional se ejecuta una vez en PowerShell 7. Crea 4 categorías, 10 canales de texto, 4 de voz y 8 roles sin privilegios. Identifica los canales por categoría, tipo y nombre. Conserva los existentes visibles para el bot. Deja los tres canales de información nuevos en modo lectura para @everyone. Los demás canales usan los permisos básicos del servidor. No elimina contenido, no asigna roles ni publica mensajes.
+
+1. En el [portal de desarrolladores](https://discord.com/developers/applications) creá una aplicación temporal. Habilitá **Guild Install** con el alcance **bot**. En el generador OAuth2 elegí **View Channels**, **Manage Channels**, **Manage Roles**, **Send Messages**, **Create Public Threads**, **Create Private Threads** y **Send Messages in Threads**. Los permisos de mensajes e hilos permiten deshabilitarlos al crear los canales de información. Dejá desmarcado **Administrator**. No se necesitan intents privilegiados.
+2. Abrí la URL de autorización e instalá el bot solo en **SWTOR: Nexo Estelar**. El ID de ese servidor ya figura en Configurar.ps1. Si usás otro servidor propio, revisá el nombre permitido y pasá su ID con -ServerId.
+3. En **Bot → Reset Token**, obtené el token temporal. Ingresalo solo en el campo oculto del asistente local. Nunca lo mandes por chat, lo subas a GitHub o lo uses como argumento de consola. Nunca uses el token de tu cuenta personal.
+4. Desde la raíz del proyecto ejecutá el primer comando para ver la estructura y el segundo para aplicarla. Confirmá con **CREAR** al verificar el destino.
+
+~~~powershell
+pwsh -NoProfile -File ./discord/Configurar.ps1
+pwsh -NoProfile -File ./discord/Configurar.ps1 -Aplicar
+~~~
+
+5. Revisá los permisos desde una cuenta de miembro. Retirá el bot y regenerá el token para invalidar el anterior. Si algo falló a mitad de camino, revisá los permisos antes de repetir. El asistente conserva los elementos visibles creados previamente. Revisá a mano los canales ocultos o con nombres repetidos.
+6. Asigná roles de idioma y facción según las preferencias de cada persona. Los roles de colaboración o liderazgo sirven para identificarse. Reservá la administración del servidor para su propietario. Revisá que solo el equipo autorizado pueda publicar anuncios y enlaces de donaciones.
+
+[Guía de bots de Discord](https://docs.discord.com/developers/quick-start/getting-started) · [Permisos de canales](https://docs.discord.com/developers/resources/guild#create-guild-channel)
+
+## Bienvenida sugerida
+
+> ¡Bienvenidos a Nexo Estelar! Elegí tu idioma, contanos en qué servidor jugás y pasá por #busco-grupo. Para formar un clan, abrí un hilo en #clanes-guildas. También podés probar Órbita, revisar traducciones o proponer mejoras. Participar es gratis. Cuidá los datos personales, avisá antes de contar spoilers y respetá a los demás. Nunca pedimos claves ni aportes por mensaje privado.
+>
+> Boas-vindas ao Nexo Estelar! Escolha seu idioma, conte em qual servidor joga e passe no #busco-grupo. Para formar uma guilda, abra um tópico em #clanes-guildas. Você também pode testar a Órbita, revisar traduções ou sugerir melhorias. A participação é gratuita. Proteja seus dados, avise antes de dar spoilers e respeite as outras pessoas. Nunca pedimos senhas nem doações por mensagem privada.
+
+## Aportes sugeridos
+
+> El software y los canales son gratuitos. Si querés apoyar el desarrollo, podés usar [PayPal](https://www.paypal.com/ncp/payment/6977C7YCHLBHS) o transferir pesos argentinos al alias **bartoz.astropay**. Pix todavía está pendiente. Verificá el destinatario.
+>
+> O software e os canais são gratuitos. Se quiser apoiar o desenvolvimento, use o [PayPal](https://www.paypal.com/ncp/payment/6977C7YCHLBHS). Pix ainda não está disponível. Confira o destinatário.

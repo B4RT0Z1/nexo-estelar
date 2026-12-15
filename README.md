@@ -1,0 +1,65 @@
+# Nexo Estelar
+
+[Português do Brasil](README.pt-BR.md) · [Discord de la comunidad](https://discord.gg/MxvPc3C4P) · [Desarrollo](DESARROLLO.md)
+
+Herramientas gratuitas para jugar a *Star Wars: The Old Republic* en Windows x64 con Steam. Podés usar la cámara Órbita, el traductor o los dos.
+
+> **Beta privada 0.1.1** · El traductor incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
+
+![Vista de la beta con una biblioteca de Steam de ejemplo](vista.png)
+
+## Elegí una descarga
+
+Buscá el archivo en [Releases](https://github.com/B4RT0Z1/nexo-estelar/releases) cuando esté disponible para tu cuenta. También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
+
+| Quiero usar | Archivo | Primer paso |
+| --- | --- | --- |
+| Traductor y cámara opcional | `Nexo-Estelar-0.1.1-Windows.exe` | Ejecutá el instalador y abrí Nexo Estelar. |
+| Solo el traductor | `Nexo-Traductor-0.1.1-Windows.exe` | Abrí Nexo Traductor después de instalarlo. |
+| Solo Órbita | `Orbita-Windows.zip` | Extraé todo y abrí `Iniciar Orbita.cmd` dentro de la carpeta. |
+
+Los instaladores de prueba carecen de firma de Windows. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
+
+## Aplicar y quitar el idioma
+
+1. Partí de **SWTOR en inglés de Steam**, versión 27318942. Esperá a que terminen las descargas. Cerrá el juego, el iniciador y otros traductores.
+2. Abrí **Traductor**. Si falta la ruta, pulsá **Elegir carpeta** y seleccioná `steamapps\common\Star Wars - The Old Republic`. El selector superior cambia el idioma de la aplicación.
+3. Con **Original de Steam** visible, elegí **Español** o **Português**. Pulsá **Aplicar idioma** y confirmá. La app guarda el archivo original y prepara el cambio en tu PC. Esperá a que termine antes de abrir SWTOR desde Steam.
+4. Para volver al original, cerrá el juego y usá **Restaurar inglés** en la misma edición. Hacelo antes de desinstalar, cambiar de edición o actualizar el juego, cuando sea posible.
+
+**Si aparece una versión sin validar**, esperá una edición compatible. Si se detecta otro traductor, el archivo se conserva. Si ves códigos `loc:` o una pantalla incompleta, cerrá el juego y restaurá el inglés. Si Steam ya cambió los archivos, evitá copiar respaldos viejos. La verificación de integridad de Steam puede reemplazar modificaciones locales.
+
+## Jugar con Órbita
+
+Cerrá otras cámaras. En la edición completa, elegí **Cámara Órbita → Iniciar Órbita**. En la versión independiente, usá el archivo CMD. En SWTOR, elegí pantalla completa en ventana. Asigná **Shift + T** a seleccionar el enemigo del centro y **1** a la primera habilidad. Órbita deja tus atajos intactos.
+
+| Control | Acción |
+| --- | --- |
+| F8 | Activar o pausar la cámara dentro del juego |
+| Alt izquierdo mantenido | Liberar el cursor para los menús |
+| Botón derecho mantenido | Mirar alrededor. Al soltarlo vuelve la mira al centro |
+| Pulsar la rueda | Seleccionar el objetivo del centro con Shift + T |
+| Clic izquierdo | Usar la habilidad 1 |
+| Esc o Enter | Pausar. Retomá con F8 |
+| F7 | Volver a centrar manualmente |
+| Ctrl + F12 | Cerrar Órbita |
+
+## Comunidad y mantenimiento
+
+En [Discord](https://discord.gg/MxvPc3C4P) podés buscar grupo, presentar tu clan y ayudar con las traducciones. Para reportar errores incluí versión, idioma y pasos para reproducirlos. Ocultá datos personales. [Guía de organización del servidor](discord/README.md).
+
+Esta beta trabaja con paquetes locales. El [proceso de actualización](MANTENIMIENTO.md) separa los textos nuevos o cambiados, permite preparar borradores y requiere revisión. Activar las descargas firmadas requiere configurar la clave pública y un canal accesible. Una versión desconocida del juego bloquea la aplicación del parche.
+
+## Apoyar el proyecto
+
+Los aportes son voluntarios. Todas las funciones y la participación en la comunidad son gratuitas.
+
+- [PayPal](https://www.paypal.com/ncp/payment/6977C7YCHLBHS)
+- Transferencias argentinas en pesos al alias **`bartoz.astropay`**
+- Pix en Brasil pendiente de habilitación
+
+Verificá el destinatario antes de confirmar. Nunca compartas contraseñas ni comprobantes en canales públicos.
+
+## Licencia
+
+Código propio bajo [GNU GPL versión 3](LICENSE) (GPL-3.0-only). Los componentes externos mantienen sus licencias. La licencia del proyecto no otorga derechos sobre SWTOR. El repositorio excluye archivos del juego y traducciones de terceros.
