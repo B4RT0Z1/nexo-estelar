@@ -4,7 +4,7 @@
 
 ## Para quienes juegan
 
-Consultá **reglas-regras** antes de participar y **como-instalar** en Taller / Oficina para descargar la beta. Los mensajes están en español y portugués.
+Empezá por [bienvenida](https://discord.com/channels/1582491871660220428/1582493841242595399) y [cómo instalar](https://discord.com/channels/1582491871660220428/1582496334022180924), los dos primeros canales independientes. Leé las [reglas](https://discord.com/channels/1582491871660220428/1582496336899477694) antes de participar. Los [aportes](https://discord.com/channels/1582491871660220428/1582493844421869598) son voluntarios. Los mensajes están en español y portugués.
 
 - **charla-es** y **conversa-br** para presentarte. Indicá idioma, servidor y facción.
 - **busco-grupo** para partidas. Por ejemplo, «Star Forge · Imperio · historia · martes 21 h Argentina · faltan dos · voz opcional».
@@ -14,7 +14,7 @@ Consultá **reglas-regras** antes de participar y **como-instalar** en Taller / 
 
 ## Para quien administra el servidor
 
-El asistente opcional se ejecuta una vez en PowerShell 7. Crea 4 categorías, 10 canales de texto, 4 de voz y 8 roles sin privilegios. Identifica los canales por categoría, tipo y nombre. Conserva los existentes visibles para el bot. Deja los tres canales de información nuevos en modo lectura para @everyone. Los demás canales usan los permisos básicos del servidor. No elimina contenido, no asigna roles ni publica mensajes.
+La comunidad ya está configurada. El asistente inicial recrea la estructura base anterior a la publicación, sin los canales de instalación y reglas. No vuelvas a ejecutarlo en el servidor activo. Para una instalación inicial en otro servidor se usa PowerShell 7. Crea 4 categorías, 10 canales de texto, 4 de voz y 8 roles sin privilegios. Identifica los canales por categoría, tipo y nombre. Conserva los existentes visibles para el bot. Deja los tres canales de información nuevos en modo lectura para @everyone. Los demás canales usan los permisos básicos del servidor. No elimina contenido, no asigna roles ni publica mensajes.
 
 1. En el [portal de desarrolladores](https://discord.com/developers/applications) creá una aplicación temporal. Habilitá **Guild Install** con el alcance **bot**. En el generador OAuth2 elegí **View Channels**, **Manage Channels**, **Manage Roles**, **Send Messages**, **Create Public Threads**, **Create Private Threads** y **Send Messages in Threads**. Los permisos de mensajes e hilos permiten deshabilitarlos al crear los canales de información. Dejá desmarcado **Administrator**. No se necesitan intents privilegiados.
 2. Abrí la URL de autorización e instalá el bot solo en **SWTOR: Nexo Estelar**. El ID del servidor y el de su aplicación ya figuran en Configurar.ps1. Para el bot del proyecto usá [este enlace de autorización](https://discord.com/oauth2/authorize?client_id=1582492880847773818&scope=bot&permissions=378225560592&guild_id=1582491871660220428&disable_guild_select=true). Si usás otro servidor propio, revisá el nombre permitido y pasá los IDs con -ServerId y -ApplicationId.
