@@ -4,9 +4,9 @@
 
 Herramientas gratuitas para jugar a *Star Wars: The Old Republic* en Windows x64 con Steam. Podés usar la cámara Órbita, el traductor o los dos.
 
-> **Beta 8 para SWTOR de Steam en Windows x64 · Compilación 27318942.** Los textos v11 están disponibles en español latino y portugués de Brasil para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
+> **Beta 8 para SWTOR de Steam en Windows x64 · Compilación 27318942.** Los textos v12 están disponibles en español latino y portugués de Brasil para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
 
-**[Textos v11](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v11)** · Cerrá el juego y el iniciador. En Nexo elegí **Español → Actualizar textos → Aplicar idioma**. Comprobá la v11 y el botón **Chatarra** en la tienda. Si ya tenés la beta 8, no hace falta reinstalar. Sin conexión, el instalador trae español v9 y portugués v10.
+**[Textos v12](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v12)** · Cerrá el juego y el iniciador. En Nexo elegí **Español → Actualizar textos → Aplicar idioma**. Comprobá que figure la v12. En el mapa, buscá **Vendedor de vehículos** o **Instructor de pilotaje**. Si ya tenés la beta 8, no hace falta reinstalar. Sin conexión, el instalador trae español v9 y portugués v10.
 
 **¿Ya usás la beta 7 en español?** Podés actualizar el español desde Nexo. Para probar portugués descargá una vez el instalador de la beta 8. No hace falta reinstalar SWTOR. Si usás la demo 0.2.1, otro traductor o cambiás entre Nexo Estelar y Nexo Traductor, restaurá primero el inglés con la aplicación anterior y guardá el respaldo.
 
@@ -30,7 +30,7 @@ Esta versión no tiene firma de Windows. Mantené el antivirus activo. Si hay un
 
 1. Partí de **SWTOR en inglés de Steam**, versión 27318942. Esperá a que terminen las descargas. Cerrá el juego, el iniciador y otros traductores.
 2. Abrí **Traductor**. Si falta la ruta, pulsá **Elegir carpeta** y seleccioná `steamapps\common\Star Wars - The Old Republic`. El selector superior cambia el idioma de la aplicación.
-3. Con **Original de Steam** o **Idioma instalado**, elegí la tarjeta central **Español** o **Português**. Pulsá **Actualizar textos**, esperá la v11, pulsá **Aplicar idioma** y confirmá. El selector superior solo cambia el idioma de Nexo. Esperá a ver **Idioma instalado**. Abrí SWTOR desde Steam y comprobá el botón de la pantalla de personajes. Para español debe decir **JUGAR** (es-419 · v11) y para portugués **JOGAR** (pt-BR · v11). Activá los subtítulos en Preferencias para leer los diálogos.
+3. Con **Original de Steam** o **Idioma instalado**, elegí la tarjeta central **Español** o **Português**. Pulsá **Actualizar textos**, esperá la v12, pulsá **Aplicar idioma** y confirmá. El selector superior solo cambia el idioma de Nexo. Esperá a ver **Idioma instalado**. Abrí SWTOR desde Steam y comprobá el botón de la pantalla de personajes. Para español debe decir **JUGAR** (es-419 · v12) y para portugués **JOGAR** (pt-BR · v12). Activá los subtítulos en Preferencias para leer los diálogos.
 4. Para volver al original, cerrá el juego y usá **Restaurar inglés** en la misma edición. Hacelo antes de desinstalar, cambiar de edición o actualizar el juego, cuando sea posible.
 
 **Si aparece una versión sin validar**, esperá una edición compatible. Si se detecta otro traductor, el archivo se conserva. Si ves códigos `loc:` o una pantalla incompleta, cerrá el juego y restaurá el inglés. Si Steam ya cambió los archivos, evitá copiar respaldos viejos. La verificación de integridad de Steam puede reemplazar modificaciones locales.

@@ -4,9 +4,9 @@
 
 Ferramentas gratuitas para *Star Wars: The Old Republic* na Steam para Windows x64.
 
-> **Beta 8 para SWTOR da Steam no Windows x64 · Versão 27318942.** Os textos v11 estão disponíveis em português do Brasil e espanhol latino-americano para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
+> **Beta 8 para SWTOR da Steam no Windows x64 · Versão 27318942.** Os textos v12 estão disponíveis em português do Brasil e espanhol latino-americano para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
 
-**[Textos v11](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v11)** · Feche o jogo e o inicializador. No Nexo, selecione **Português → Atualizar textos → Aplicar idioma**. Confira a v11 e o botão **Sucata** na loja. Se já usa a beta 8, não precisa reinstalar. Para uso sem internet, o instalador inclui português v10 e espanhol v9.
+**[Textos v12](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v12)** · Feche o jogo e o inicializador. No Nexo, selecione **Português → Atualizar textos → Aplicar idioma**. Confira se aparece a v12. No mapa, procure **Vendedor de veículos** ou **Instrutor de pilotagem**. Se já usa a beta 8, não precisa reinstalar. Para uso sem internet, o instalador inclui português v10 e espanhol v9.
 
 **Já usa a beta 7 em espanhol?** Você pode atualizar o espanhol direto pelo Nexo. Para jogar em português, baixe uma vez o instalador da beta 8. Não precisa reinstalar o SWTOR. Se usou a demonstração 0.2.1, outro tradutor ou vai trocar entre Nexo Estelar e Nexo Traductor, restaure primeiro o inglês no aplicativo anterior e guarde o backup.
 
@@ -28,7 +28,7 @@ Esta versão está sem assinatura do Windows. Mantenha o antivírus ativo. Se ho
 
 1. Comece com o SWTOR original em inglês da Steam, versão 27318942. Aguarde o fim dos downloads e feche o jogo, o inicializador e outros tradutores.
 2. Troque o idioma do aplicativo no canto superior direito. Abra **Tradutor**. Se necessário, clique em **Escolher pasta** e selecione `steamapps\common\Star Wars - The Old Republic`.
-3. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela. Clique em **Atualizar textos**, aguarde a v11, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v11) e em espanhol **JUGAR** (es-419 · v11). Ative as legendas nas preferências do jogo para ler os diálogos.
+3. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela. Clique em **Atualizar textos**, aguarde a v12, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v12) e em espanhol **JUGAR** (es-419 · v12). Ative as legendas nas preferências do jogo para ler os diálogos.
 4. Para desfazer, feche o jogo e selecione **Restaurar inglês** na mesma edição. Faça isso antes de desinstalar, trocar de edição ou atualizar o jogo, sempre que possível.
 
 Se a versão mudou, aguarde uma edição compatível. Arquivos desconhecidos são preservados. Se aparecerem códigos `loc:`, saia e restaure o inglês. Depois de uma atualização, evite copiar arquivos antigos. A verificação de integridade da Steam pode substituir modificações locais. Os pacotes do tradutor são locais. A beta consulta o GitHub para buscar pacotes assinados. Para aplicá-los, feche o jogo e clique em Aplicar idioma.
