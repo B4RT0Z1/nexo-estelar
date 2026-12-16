@@ -1,8 +1,10 @@
 # Como instalar o tradutor do Nexo Estelar
 
-**Beta 8 para SWTOR da Steam no Windows x64 · Versão 27318942.** Inclui português do Brasil v10 e espanhol latino-americano v9 para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
+**Beta 8 para SWTOR da Steam no Windows x64 · Versão 27318942.** Os textos v11 estão disponíveis em português do Brasil e espanhol latino-americano para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
 
-**Já usa a beta 7 em espanhol?** O espanhol continua na v9. Para jogar em português, baixe uma vez o instalador da beta 8. Não precisa reinstalar o SWTOR. Se usou a demonstração 0.2.1, outro tradutor ou vai trocar entre Nexo Estelar e Nexo Traductor, restaure primeiro o inglês no aplicativo anterior e guarde o backup.
+**[Textos v11](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v11)** · Feche o jogo e o inicializador. No Nexo, selecione **Português → Atualizar textos → Aplicar idioma**. Confira a v11 e o botão **Sucata** na loja. Se já usa a beta 8, não precisa reinstalar. Para uso sem internet, o instalador inclui português v10 e espanhol v9.
+
+**Já usa a beta 7 em espanhol?** Você pode atualizar o espanhol direto pelo Nexo. Para jogar em português, baixe uma vez o instalador da beta 8. Não precisa reinstalar o SWTOR. Se usou a demonstração 0.2.1, outro tradutor ou vai trocar entre Nexo Estelar e Nexo Traductor, restaure primeiro o inglês no aplicativo anterior e guarde o backup.
 
 ## Downloads
 
@@ -15,8 +17,8 @@
 3. Nas [versões do Nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.8), procure o aplicativo para Windows. Baixe **um único instalador**. Escolha **Nexo-Traductor** para os textos ou **Nexo-Estelar** para incluir a Órbita. O ZIP de código-fonte, o perfil de controles e os arquivos .nexo não são instaladores. Confira o SHA-256 da versão. Mantenha o antivírus ativo. Se houver um alerta, pare e avise o suporte.
 4. Execute o instalador e mantenha a pasta padrão do aplicativo. Ao terminar, abra o **Nexo**. No canto superior, escolha **PT · BR** e entre em **Tradutor**.
 5. Se o jogo não for detectado, clique com o botão direito no SWTOR na Steam → **Gerenciar → Explorar arquivos locais**. No Nexo, clique em **Escolher pasta** e selecione a mesma pasta, que contém **Assets**. O caminho geralmente termina em `steamapps\common\Star Wars - The Old Republic`.
-6. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo.
-7. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v10) e em espanhol **JUGAR** (es-419 · v9). Ative as legendas nas preferências do jogo para ler os diálogos.
+6. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela. Clique em **Atualizar textos**, aguarde a v11, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo.
+7. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v11) e em espanhol **JUGAR** (es-419 · v11). Ative as legendas nas preferências do jogo para ler os diálogos.
 
 **Ajude a revisar o português.** Jogue uma missão com legendas e compare as opções de resposta com as falas. Em **#traducciones-traducoes** no [Discord](https://discord.gg/MxvPc3C4P), informe classe, planeta, missão, quem fala e a frase. Se possível, sugira uma correção e envie uma captura sem dados pessoais. Se deu tudo certo, conte qual missão você testou.
 

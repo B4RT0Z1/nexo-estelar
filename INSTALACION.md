@@ -1,8 +1,10 @@
 # Cómo instalar el traductor de Nexo Estelar
 
-**Beta 8 para SWTOR de Steam en Windows x64 · Compilación 27318942.** Incluye español latino v9 y portugués de Brasil v10 para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
+**Beta 8 para SWTOR de Steam en Windows x64 · Compilación 27318942.** Los textos v11 están disponibles en español latino y portugués de Brasil para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
 
-**¿Ya usás la beta 7 en español?** El español sigue en v9. Para probar portugués descargá una vez el instalador de la beta 8. No hace falta reinstalar SWTOR. Si usás la demo 0.2.1, otro traductor o cambiás entre Nexo Estelar y Nexo Traductor, restaurá primero el inglés con la aplicación anterior y guardá el respaldo.
+**[Textos v11](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v11)** · Cerrá el juego y el iniciador. En Nexo elegí **Español → Actualizar textos → Aplicar idioma**. Comprobá la v11 y el botón **Chatarra** en la tienda. Si ya tenés la beta 8, no hace falta reinstalar. Sin conexión, el instalador trae español v9 y portugués v10.
+
+**¿Ya usás la beta 7 en español?** Podés actualizar el español desde Nexo. Para probar portugués descargá una vez el instalador de la beta 8. No hace falta reinstalar SWTOR. Si usás la demo 0.2.1, otro traductor o cambiás entre Nexo Estelar y Nexo Traductor, restaurá primero el inglés con la aplicación anterior y guardá el respaldo.
 
 ## Descargas
 
@@ -15,8 +17,8 @@
 3. En [las publicaciones de Nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.8) buscá la versión de la aplicación para Windows. Descargá **un solo instalador**. Elegí **Nexo-Traductor** si solo querés los textos o **Nexo-Estelar** si también querés Órbita. El ZIP de código fuente, el perfil de controles y los archivos .nexo no son instaladores. Verificá el archivo con la huella SHA-256 de esa versión. Mantené el antivirus activo. Si hay una alerta, detenete y avisá a soporte.
 4. Ejecutá el instalador. Dejá la carpeta predeterminada de la aplicación. Al terminar, abrí **Nexo** y entrá en **Traductor**.
 5. Si no reconoce la carpeta del juego, en Steam hacé clic derecho sobre SWTOR → **Administrar → Explorar archivos locales**. En Nexo pulsá **Elegir carpeta** y elegí esa misma carpeta, la que contiene **Assets**. La ruta suele terminar en `steamapps\common\Star Wars - The Old Republic`.
-6. Con **Original de Steam** o **Idioma instalado**, elegí la tarjeta central **Español** o **Português**, pulsá **Aplicar idioma** y confirmá. El selector superior solo cambia el idioma de Nexo.
-7. Esperá a ver **Idioma instalado**. Abrí SWTOR desde Steam y comprobá el botón de la pantalla de personajes. Para español debe decir **JUGAR** (es-419 · v9) y para portugués **JOGAR** (pt-BR · v10). Activá los subtítulos en Preferencias para leer los diálogos.
+6. Con **Original de Steam** o **Idioma instalado**, elegí la tarjeta central **Español** o **Português**. Pulsá **Actualizar textos**, esperá la v11, pulsá **Aplicar idioma** y confirmá. El selector superior solo cambia el idioma de Nexo.
+7. Esperá a ver **Idioma instalado**. Abrí SWTOR desde Steam y comprobá el botón de la pantalla de personajes. Para español debe decir **JUGAR** (es-419 · v11) y para portugués **JOGAR** (pt-BR · v11). Activá los subtítulos en Preferencias para leer los diálogos.
 
 Para probar portugués, jugá una misión con subtítulos. Si una respuesta no coincide con lo que dice tu personaje, compartí la clase, el planeta, la misión, quién habla y una captura sin datos personales en **#traducciones-traducoes** de [Discord](https://discord.gg/MxvPc3C4P).
 

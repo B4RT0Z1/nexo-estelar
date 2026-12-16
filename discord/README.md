@@ -10,13 +10,14 @@ Empezá por [bienvenida](https://discord.com/channels/1582491871660220428/158249
 - **busco-grupo** para partidas. Por ejemplo, «Star Forge · Imperio · historia · martes 21 h Argentina · faltan dos · voz opcional».
 - **clanes-guildas** para organizar un clan. Abrí un hilo con el nombre y agregá servidor, facción, idioma, horarios, requisitos y cómo contactar al grupo. La creación del gremio dentro del juego se coordina por separado.
 - **Cantina** para charlar, dos salas para grupos de cuatro y una de dieciséis para operaciones.
-- **soporte-ajuda**, **traducciones-traducoes** y **desarrollo-dev** para reportar errores, revisar textos o proponer cambios.
+- Para problemas con la v11, usá [reportes-ajuda](https://discord.com/channels/1582491871660220428/1582600450669158460). Para revisar frases, usá [revision-revisao](https://discord.com/channels/1582491871660220428/1582600453697437867).
+- Para problemas com a v11, use [reportes-ajuda](https://discord.com/channels/1582491871660220428/1582600450669158460). Para revisar textos, use [revision-revisao](https://discord.com/channels/1582491871660220428/1582600453697437867).
 
 ## Roles de la comunidad · Cargos da comunidade
 
-Pedile al equipo de moderación los roles que correspondan a tu perfil. Podés indicar en qué servidor jugás, qué función cumplís en el grupo y qué actividades preferís. Los roles de juego sirven para identificarte y no dan permisos de moderación.
+Elegí idioma, facción, servidor, combate y actividades al entrar o en **Canales y roles**. El equipo asigna manualmente los roles de colaboración y liderazgo. La oficina de desarrollo es privada.
 
-Peça à moderação os cargos que combinam com o seu perfil. Informe em qual servidor joga, sua função no grupo e suas atividades favoritas. Os cargos de jogo servem para identificar jogadores e não dão acesso à moderação.
+Escolha idioma, facção, servidor, função e atividades ao entrar ou em **Canais e cargos**. A equipe atribui manualmente os cargos de colaboração e liderança. A área de desenvolvimento é privada.
 
 | Grupo | Opciones · Opções |
 | --- | --- |
@@ -42,7 +43,7 @@ pwsh -NoProfile -File ./discord/Configurar.ps1 -Aplicar
 ~~~
 
 5. Revisá los permisos desde una cuenta de miembro. Retirá el bot y regenerá el token para invalidar el anterior. Si algo falló a mitad de camino, revisá los permisos antes de repetir. El asistente conserva los elementos visibles creados previamente. Revisá a mano los canales ocultos o con nombres repetidos.
-6. Asigná roles de idioma y facción según las preferencias de cada persona. Los roles de colaboración o liderazgo sirven para identificarse. Reservá la administración del servidor para su propietario. Revisá que solo el equipo autorizado pueda publicar anuncios y enlaces de donaciones.
+6. En el servidor de Nexo las preguntas de ingreso asignan los roles de juego. Reservá los roles de equipo y liderazgo para asignación manual. Revisá que solo el equipo autorizado pueda publicar anuncios y enlaces de donaciones.
 
 [Guía de bots de Discord](https://docs.discord.com/developers/quick-start/getting-started) · [Permisos de canales](https://docs.discord.com/developers/resources/guild#create-guild-channel)
 
