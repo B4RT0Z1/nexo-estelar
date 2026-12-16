@@ -12,6 +12,21 @@ Empezá por [bienvenida](https://discord.com/channels/1582491871660220428/158249
 - **Cantina** para charlar, dos salas para grupos de cuatro y una de dieciséis para operaciones.
 - **soporte-ajuda**, **traducciones-traducoes** y **desarrollo-dev** para reportar errores, revisar textos o proponer cambios.
 
+## Roles de la comunidad · Cargos da comunidade
+
+Pedile al equipo de moderación los roles que correspondan a tu perfil. Podés indicar en qué servidor jugás, qué función cumplís en el grupo y qué actividades preferís. Los roles de juego sirven para identificarte y no dan permisos de moderación.
+
+Peça à moderação os cargos que combinam com o seu perfil. Informe em qual servidor joga, sua função no grupo e suas atividades favoritas. Os cargos de jogo servem para identificar jogadores e não dão acesso à moderação.
+
+| Grupo | Opciones · Opções |
+| --- | --- |
+| Idioma | Español LATAM · Português BR |
+| Facción · Facção | Imperio / Império · República |
+| Servidor | Star Forge · Satele Shan · Darth Malgus · Tulak Hord · The Leviathan · Shae Vizla |
+| Combate | Tanque · DPS · Sanación / Cura |
+| Actividad · Atividade | Historia / História · PvE · PvP · Flashpoints · Operaciones / Operações · RP · GSF |
+| Comunidad · Comunidade | Líder de clan / guilda · Desarrollo / Dev · Traducción / Tradução · Pruebas / Testes |
+
 ## Para quien administra el servidor
 
 La comunidad ya está configurada. El asistente inicial recrea la estructura base anterior a la publicación, sin los canales de instalación, configuración y reglas. No vuelvas a ejecutarlo en el servidor activo. Para una instalación inicial en otro servidor se usa PowerShell 7. Crea 4 categorías, 10 canales de texto, 4 de voz y 8 roles sin privilegios. Identifica los canales por categoría, tipo y nombre. Conserva los existentes visibles para el bot. Deja los tres canales de información nuevos en modo lectura para @everyone. Los demás canales usan los permisos básicos del servidor. No elimina contenido, no asigna roles ni publica mensajes.
