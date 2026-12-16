@@ -42,11 +42,23 @@ function texto(p,j) {
   assert(pos+n<=p.length)
   return p.toString('utf8',pos,pos+n)
 }
+const labels={"WEEKLY":["SEMANAL","SEMANAL"],"DAILY":["DIARIA","DIÁRIA"],"HEROIC":["HEROICA","HEROICA"],"MASTER":["MAESTRO","MESTRE"],"VETERAN":["VETERANO","VETERANO"],"STORY":["HISTORIA","HISTÓRIA"],"FLASHPOINT":["ZONA DE CONFLICTO","PONTO DE CONFLITO"],"UPRISING":["LEVANTAMIENTO","INSURREIÇÃO"],"INVESTIGATE":["INVESTIGAR","INVESTIGAR"],"AREA":["ÁREA","ÁREA"],"PRIORITY":["PRIORIDAD","PRIORIDADE"],"REDACTED":["CENSURADO","CENSURADO"],"SOLO":["INDIVIDUAL","SOLO"],"OPERATION":["OPERACIÓN","OPERAÇÃO"],"GROUP":["GRUPO","GRUPO"],"ACCEPT":["ACEPTAR","ACEITAR"],"PENDING":["PENDIENTE","PENDENTE"],"ARCHIVED":["ARCHIVADA","ARQUIVADA"],"ENCRYPTION":["CIFRADO","CRIPTOGRAFIA"],"LIGHT":["LUZ","LUZ"],"VEHICLE":["VEHÍCULO","VEÍCULO"],"HARD":["DIFÍCIL","DIFÍCIL"],"STAGE":["ETAPA","ETAPA"],"HOLOFILE":["HOLOARCHIVO","HOLOARQUIVO"],"TACTICAL":["TÁCTICA","TÁTICA"],"LEGACY":["LEGADO","LEGADO"],"SENT":["ENVIADO","ENVIADO"]}
+const aliases=new Map()
+for(const [k,words] of Object.entries(labels)){
+  for(const word of words)aliases.set('['+word+']','['+k+']')
+}
 function marcas(s) {
-  const t=s.replace(/\[HEROICA\]/g,'[HEROIC]')
+  // Only human-readable alternatives may differ. Keep selector, branch order,
+  // number of branches and every substitution in its original branch.
+  const t=s.replace(/\[[^\[\]\r\n]{1,60}\]/g,x=>aliases.get(x)||x)
+    .replace(/<<(\d+ *)\[([^\[\]<>\\{}\r\n]*)\]>>/g,(match,n,body)=>{
+      const parts=body.split('/')
+      if(parts.length<2||parts.length>3)return match
+      return '<<'+n+'['+parts.map(v=>v.replace(/%\d*\$?[a-zA-Z]|\$\w+|[\p{L}\p{M} \-]+/gu,m=>/^[%$]/.test(m)?m:'').concat(v.trim()?'!':'')).join('/')+']>>'
+    })
   return JSON.stringify([
     t.match(/<[^<>\n]{1,150}>|\{[^{}]*\}|%\d*\$?[a-zA-Z]|\$\w+|\\[nt]|\[[A-Z_0-9]+\]|@[\w.]+@/g)||[],
-    s.match(/<<[^<>]*>>|[\r\n]|%[\d.]*[fsdi]|[<>]/g)||[]
+    t.match(/<<[^<>]*>>|[\r\n]|%[\d.]*[fsdi]|[<>]/g)||[]
   ])
 }
 function id(k,p,j) {
@@ -151,5 +163,5 @@ async function main([src,dict,dst,locale="es-419",expected=original]) {
   assert(total>0,'Diccionario vacio'); fs.writeFileSync(dst,result,{flag:'wx'})
   console.log({total,sha256:sha(result)})
 }
-module.exports={main,original,indice,leer,esTabla,id,texto,sha,validar}
+module.exports={main,original,indice,leer,esTabla,id,texto,sha,validar,labels,marcas}
 if (require.main===module) main(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1})

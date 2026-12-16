@@ -4,27 +4,31 @@
 
 Herramientas gratuitas para jugar a *Star Wars: The Old Republic* en Windows x64 con Steam. Podés usar la cámara Órbita, el traductor o los dos.
 
-> **Nexo Estelar 0.2.1** · El traductor en beta incluye 41 textos de menú en español latino y 41 en portugués brasileño. El resto del juego sigue en inglés. Las voces se conservan. Si ya usás otra traducción, conservá tu instalación actual.
+> **Nexo Estelar 0.3.0-beta.7** · Español latino para diálogos, misiones, interfaz y habilidades. Conserva las voces. La traducción combina trabajo automático y revisión manual. Pueden quedar textos en inglés y errores de contexto. El portugués brasileño sigue en preparación.
+
+**Si aplicaste la demo 0.2.1**, restaurá el inglés con esa edición y descargá una vez el nuevo instalador. Podés conservar SWTOR, Órbita y los perfiles de controles.
 
 ![Vista de la aplicación con una biblioteca de Steam de ejemplo](vista.png)
 
 ## Elegí una descarga
 
-Descargá una de las tres opciones de la [versión 0.2.1](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.2.1). También podés [compilar desde el código fuente](DESARROLLO.md). El ZIP de código de GitHub requiere compilación.
+Elegí una opción. Los dos instaladores de la [beta 7](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.7) ya incluyen español v9. El ZIP de [código fuente](DESARROLLO.md) requiere compilación.
 
 | Quiero usar | Archivo | Primer paso |
 | --- | --- | --- |
-| Traductor y cámara opcional | [Nexo-Estelar-0.2.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Nexo-Estelar-0.2.1-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
-| Solo el traductor | [Nexo-Traductor-0.2.1-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Nexo-Traductor-0.2.1-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
+| Traductor y cámara opcional | [Nexo-Estelar-0.3.0-beta.7-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.3.0-beta.7/Nexo-Estelar-0.3.0-beta.7-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
+| Solo el traductor | [Nexo-Traductor-0.3.0-beta.7-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.3.0-beta.7/Nexo-Traductor-0.3.0-beta.7-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
 | Solo Órbita | [Orbita-0.2.1-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-0.2.1-Windows.zip) | Extraé todo y abrí `Orbita.exe` dentro de la carpeta. |
 
 Esta versión no tiene firma de Windows. Mantené el antivirus activo. Si hay una detección, no ejecutes el archivo ni crees una excepción. Informá la alerta en soporte. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
 
 ## Aplicar y quitar el idioma
 
+[Guía paso a paso, comprobación de JUGAR y solución de problemas](INSTALACION.md)
+
 1. Partí de **SWTOR en inglés de Steam**, versión 27318942. Esperá a que terminen las descargas. Cerrá el juego, el iniciador y otros traductores.
 2. Abrí **Traductor**. Si falta la ruta, pulsá **Elegir carpeta** y seleccioná `steamapps\common\Star Wars - The Old Republic`. El selector superior cambia el idioma de la aplicación.
-3. Con **Original de Steam** visible, elegí **Español** o **Português**. Pulsá **Aplicar idioma** y confirmá. La app guarda el archivo original y prepara el cambio en tu PC. Esperá a que termine antes de abrir SWTOR desde Steam.
+3. Con **Original de Steam** visible, elegí **Español**. Pulsá **Aplicar idioma** y confirmá. La app guarda el archivo original y prepara el cambio en tu PC. Esperá a que termine antes de abrir SWTOR desde Steam.
 4. Para volver al original, cerrá el juego y usá **Restaurar inglés** en la misma edición. Hacelo antes de desinstalar, cambiar de edición o actualizar el juego, cuando sea posible.
 
 **Si aparece una versión sin validar**, esperá una edición compatible. Si se detecta otro traductor, el archivo se conserva. Si ves códigos `loc:` o una pantalla incompleta, cerrá el juego y restaurá el inglés. Si Steam ya cambió los archivos, evitá copiar respaldos viejos. La verificación de integridad de Steam puede reemplazar modificaciones locales.
@@ -33,7 +37,7 @@ Esta versión no tiene firma de Windows. Mantené el antivirus activo. Si hay un
 
 [Descargá el perfil de 24 teclas y dos barras](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-Controles-0.2.1.zip) y seguí la [guía de configuración](controles/README.md). El diseño de la interfaz es opcional. Guardá tus perfiles actuales antes de aplicar los nuevos.
 
-El paquete 0.2.1 incluye la cámara elegida en las pruebas de juego. Para conservar el archivo exacto, Orbita.exe mantiene la versión interna 0.2.0.0. Consultá la [huella del ejecutable](camera/LEEME.md). Puede verse brevemente el puntero al cambiar de vista.
+La beta 7 incluye la cámara elegida en las pruebas de juego. Para conservar el archivo exacto, Orbita.exe mantiene la versión interna 0.2.0.0. Consultá la [huella del ejecutable](camera/LEEME.md). Puede verse brevemente el puntero al cambiar de vista.
 
 Órbita usa el motor propio de Nexo Estelar para Windows 10/11 x64 con .NET Framework 4.8. Cerrá otras cámaras con Ctrl + F12. En la edición completa, elegí **Cámara Órbita → Iniciar Órbita**. En la versión independiente, abrí `Orbita.exe`. En SWTOR, elegí pantalla completa en ventana. Asigná **Shift + T** a seleccionar el enemigo del centro y **1** a la primera habilidad. Órbita deja tus atajos intactos.
 
@@ -52,7 +56,7 @@ El paquete 0.2.1 incluye la cámara elegida en las pruebas de juego. Para conser
 
 En [Discord](https://discord.gg/MxvPc3C4P) podés buscar grupo, presentar tu clan y ayudar con las traducciones. Para reportar errores incluí versión, idioma y pasos para reproducirlos. Ocultá datos personales. [Guía de organización del servidor](discord/README.md).
 
-El traductor trabaja con paquetes locales. El [proceso de actualización](MANTENIMIENTO.md) separa los textos nuevos o cambiados, permite preparar borradores y requiere revisión. Activar las descargas firmadas requiere configurar la clave pública y un canal accesible. Una versión desconocida del juego bloquea la aplicación del parche.
+El traductor trabaja con paquetes locales. El [proceso de actualización](MANTENIMIENTO.md) separa los textos nuevos o cambiados, permite preparar borradores y requiere revisión. La beta 7 comprueba si hay textos firmados nuevos al abrirse. Para instalarlos, cerrá el juego y pulsá **Aplicar idioma**. Una versión desconocida del juego bloquea la aplicación del parche.
 
 ## Apoyar el proyecto
 

@@ -1,11 +1,29 @@
-## Preparar una compilación
+## Compilar la beta 7 con español v9
+
+El repositorio contiene las muestras de 41 entradas para desarrollo. Para reproducir los instaladores con el diccionario de la beta, descargá [es-419.nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.3.0-beta.7/es-419.nexo) en la raíz del proyecto. Usá Node 24.17 y Windows x64. Guardá una copia del archivo original en inglés de Steam, compilación 27318942, como `private/original.tor`. Los comandos verifican la firma, el diccionario y el resultado en una biblioteca de prueba. Usá carpetas de salida nuevas.
+
+~~~powershell
+node tools/unpack-es.cjs es-419.nexo private/idiomas
+node tools/qa.cjs private/original.tor private/ensayo private/idiomas private/binarios es-419
+.\camera\Compilar.cmd
+node tools/stage.cjs private/idiomas private/ensayo/report.json ../nexo-beta7 camera/Orbita.exe 0.3.0-beta.7 9
+Set-Location ../nexo-beta7
+npm.cmd ci
+node node_modules/electron/install.js
+node tools/build.cjs translator
+node tools/build.cjs suite
+~~~
+
+Para usar el mismo binario de cámara de la publicación, extraé [Órbita 0.2.1](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-0.2.1-Windows.zip), comprobá la huella de camera/LEEME.md y pasá su ruta al comando de preparación. Al compilar la cámara localmente, el hash del ejecutable puede cambiar.
+
+## Compilar con las muestras de desarrollo
 
 Usar Windows x64 con Node 24.17, npm y PowerShell. Los comandos se ejecutan en la raíz de este proyecto.
 
 ~~~powershell
 npm.cmd ci
 node node_modules/electron/install.js
-node --test test/core.test.cjs
+node --test test/*.test.cjs
 node tools/build.cjs translator
 .\camera\Compilar.cmd
 node tools/build.cjs suite
@@ -27,4 +45,4 @@ En config.json, donations.paypal admite un enlace HTTPS de PayPal o PayPal.Me, d
 
 ## Versionado de Órbita
 
-Nexo Estelar 0.2.1 distribuye el ejecutable probado de Órbita 0.2.0.0. Su huella está en camera/LEEME.md. Compilar de nuevo puede producir un binario con una huella distinta. La cámara usa C# y las bibliotecas de Windows y .NET Framework. El instalador usa Electron y NSIS.
+La beta 7 de Nexo Estelar distribuye el ejecutable probado de Órbita 0.2.0.0. Su huella está en camera/LEEME.md. Compilar de nuevo puede producir un binario con una huella distinta. La cámara usa C# y las bibliotecas de Windows y .NET Framework. El instalador usa Electron y NSIS.

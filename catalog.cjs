@@ -23,21 +23,48 @@ function get(dir,cfg,locale){
   if(fs.existsSync(name)&&cfg.publicKey)return verify(fs.readFileSync(name),cfg.publicKey,locale)
   return {version:1,source:original,locale,text:fs.readFileSync(path.join(__dirname,'packs',locale+'.jsonl'),'utf8')}
 }
+const verified=new Map()
+function current(dir,cfg,locale){
+  accept(languages.includes(locale),'language')
+  const meta=cfg.bundles?.[locale]
+  const name=path.join(dir,locale+'.nexo')
+  if(cfg.publicKey&&fs.existsSync(name)){
+    const st=fs.statSync(name)
+    const token=name+'|'+cfg.publicKey+'|'+st.size+'|'+st.mtimeMs+'|'+st.ctimeMs
+    if(!verified.has(token)){
+      verified.clear()
+      try{
+        const v=get(dir,cfg,locale)
+        v.count=(v.text.match(/\n/g)||[]).length+Number(!v.text.endsWith('\n'))
+        verified.set(token,v)
+      }catch{verified.set(token,null)}
+    }
+    const v=verified.get(token)
+    if(v&&v.version>(meta?.version||1))return v
+  }
+  if(!meta)return get(dir,{},locale)
+  accept(meta.source===original&&Number.isSafeInteger(meta.count)&&meta.count>0&&meta.version>1,'version')
+  return {...meta,locale,localFile:path.join(__dirname,'packs',locale+'.jsonl')}
+}
 async function update(dir,cfg,locale){
   accept(languages.includes(locale),'language')
   if(!cfg.repository || !cfg.publicKey)return 'offline'
   accept(/^[\w-]+\/[\w.-]+$/.test(cfg.repository),'repo')
   const file=path.join(dir,locale+'.nexo')
+  const local=current(dir,cfg,locale).version
   let url=new URL('https://github.com/'+cfg.repository+'/releases/latest/download/'+locale+'.nexo')
   for(let n=0;n<4;n++){
     accept(url.protocol==='https:' && ['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com'].includes(url.hostname),'host')
-    const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(30000)})
+    const tag=url.pathname.match(/\/releases\/download\/idiomas-v(\d+)\//)
+    if(tag&&Number(tag[1])<=local)return 'latest'
+    const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(n===0?8000:180000)})
     if(r.status>=300 && r.status<400){url=new URL(r.headers.get('location'),url);continue}
+    if(r.status===404)return 'noRelease'
     accept(r.ok,'network')
     let size=0,blocks=[]
     for await(const chunk of r.body){size+=chunk.length;accept(size<120000000,'size');blocks.push(chunk)}
     const buf=Buffer.concat(blocks),p=verify(buf,cfg.publicKey,locale)
-    if(p.version<=get(dir,cfg,locale).version)return 'latest'
+    if(p.version<=local)return 'latest'
     const tmp=file+'.'+crypto.randomUUID()
     fs.writeFileSync(tmp,buf,{flag:'wx'})
     fs.renameSync(tmp,file)
@@ -45,4 +72,4 @@ async function update(dir,cfg,locale){
   }
   throw Error('redirect')
 }
-module.exports={sign,verify,languages,get,update}
+module.exports={sign,verify,languages,get,update,current}

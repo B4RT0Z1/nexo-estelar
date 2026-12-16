@@ -9,7 +9,7 @@ async function release(){
     const text=fs.readFileSync(dict,'utf8')
     await main([src,dict,out,locale])
     assert.equal(text,fs.readFileSync(dict,'utf8'))
-    const bytes=sign({schema:1,locale,version:+version,source:original,output:sha(fs.readFileSync(out)),text},fs.readFileSync(key))
+    const bytes=sign({schema:1,locale,version:+version,source:original,output:sha(fs.readFileSync(out)),text},require('./key-store.cjs').load(key))
     verify(bytes,require('../config.json').publicKey,locale)
     fs.writeFileSync(target,bytes,{flag:'wx'})
   }finally{if(fs.existsSync(out))fs.unlinkSync(out);fs.rmdirSync(tmp)}

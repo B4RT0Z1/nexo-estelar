@@ -17,10 +17,19 @@ async function run(){
   cp.execFileSync(engine,['--test'],{windowsHide:true})
   conf.cameraSha=c.sha(fs.readFileSync(engine))
  }
+ const lock=fs.openSync('.nexo-build.lock','wx')
  try{
   fs.writeFileSync('config.json',JSON.stringify(conf))
   fs.writeFileSync('package.json',JSON.stringify(p))
   cp.execFileSync(process.execPath,[require.resolve('electron-builder/cli.js'),'--win','nsis','--x64','--publish','never','--config.directories.output=dist/'+edition,'--config.electronDist='+path.dirname(require('electron'))],{stdio:'inherit'})
- }finally{fs.writeFileSync('config.json',cfg);fs.writeFileSync('package.json',raw)}
+  const asar=require('@electron/asar'),archive=path.resolve('dist',edition,'win-unpacked','resources','app.asar')
+  if(JSON.parse(asar.extractFile(archive,'package.json')).version!==p.version)throw Error('Versión empaquetada incorrecta')
+  for(const entry of asar.listPackage(archive)){
+   const file=entry.slice(1)
+   if(file==='package.json'||!asar.statFile(archive,file).size)continue
+   if(!asar.extractFile(archive,file).equals(fs.readFileSync(file)))throw Error('Revisar el archivo empaquetado '+file)
+  }
+  console.log('ASAR OK',p.version,edition)
+ }finally{fs.writeFileSync('config.json',cfg);fs.writeFileSync('package.json',raw);fs.closeSync(lock);fs.unlinkSync('.nexo-build.lock')}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

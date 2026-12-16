@@ -1,4 +1,6 @@
-0c350ab2d43f7f696b6e78bf30ff0fe16277be05d309cf7dba90b94623d0fe71  Nexo-Estelar-0.2.1-Windows.exe
-6d8f8fddfcf69bcc1ae2d30bf4c25a3d7352fa14e629610435119bc42e207200  Nexo-Traductor-0.2.1-Windows.exe
+824084f977a09587ae549d4c839813c3df5f71becaa6031f4b0b47bf0f31f009  Nexo-Estelar-0.3.0-beta.7-Windows.exe
+07586e93cd9145194c4324b83d2be3b75651c2cff135e8a9b060feabaaaad6ba  Nexo-Traductor-0.3.0-beta.7-Windows.exe
+963ec869d6998d759d95e003bbbe7d33e1c9fbb64ffb4778875cae37da485b5f  es-419.nexo
+d458259bba72076d55d354c8d521f3445ff6f71819078836184a4d3460d8c411  GUIA-JUGADORES.md
 0903419917e047e3ce3e2bb327ca02619f945ffd6e6d5ffc3ce1c5f1404be993  Orbita-0.2.1-Windows.zip
 2815a11d06fd057e9e161940f162abb0f0c9b49dbfbeb300fbdfa931de62764c  Orbita-Controles-0.2.1.zip
