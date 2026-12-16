@@ -35,7 +35,9 @@ Se a versão mudou, aguarde uma edição compatível. Arquivos desconhecidos sã
 
 ## Como usar a Órbita
 
-[Baixe o perfil de 24 teclas e duas barras](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-Controles-0.2.1.zip) e siga o [guia de configuração](controles/README.md). O layout é opcional. Salve seus perfis atuais antes de aplicar os novos.
+[Baixe o perfil de 24 teclas e duas barras](https://github.com/B4RT0Z1/nexo-estelar/releases/download/controles-v2/ORBITA-Controles-v2.zip) e siga o [guia de configuração](controles/README.md). O layout é opcional. Salve seus perfis atuais antes de aplicar os novos.
+
+Aplique **ORBITA** e arraste o veículo de **P → Veículos** para o último espaço da segunda barra (12). **J** substitui **Shift + X** e **V** continua controlando o mapa. Se a montaria já estava nesse espaço, deixe-a lá.
 
 A beta 8 inclui a câmera escolhida nos testes em jogo. Para preservar o arquivo exato, Orbita.exe mantém a versão interna 0.2.0.0. Confira o [SHA-256 do executável](camera/LEEME.md). O ponteiro pode aparecer por um instante ao mudar de visão.
 

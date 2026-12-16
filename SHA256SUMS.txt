@@ -6,3 +6,4 @@
 0cf24b353fb03118c5dc805681adcb8fea2ab94dc0e0f1d2ded42c758ec7518a  GUIA-JOGADORES.md
 0903419917e047e3ce3e2bb327ca02619f945ffd6e6d5ffc3ce1c5f1404be993  Orbita-0.2.1-Windows.zip
 2815a11d06fd057e9e161940f162abb0f0c9b49dbfbeb300fbdfa931de62764c  Orbita-Controles-0.2.1.zip
+644071a95be3f9cc70c7c2cd3365b7ee7c7ac5fe855b1db1e7d5714d59337de1  ORBITA-Controles-v2.zip

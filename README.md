@@ -37,7 +37,9 @@ Esta versión no tiene firma de Windows. Mantené el antivirus activo. Si hay un
 
 ## Jugar con Órbita
 
-[Descargá el perfil de 24 teclas y dos barras](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-Controles-0.2.1.zip) y seguí la [guía de configuración](controles/README.md). El diseño de la interfaz es opcional. Guardá tus perfiles actuales antes de aplicar los nuevos.
+[Descargá el perfil de 24 teclas y dos barras](https://github.com/B4RT0Z1/nexo-estelar/releases/download/controles-v2/ORBITA-Controles-v2.zip) y seguí la [guía de configuración](controles/README.md). El diseño de la interfaz es opcional. Guardá tus perfiles actuales antes de aplicar los nuevos.
+
+Aplicá **ORBITA** y arrastrá tu vehículo desde **P → Vehículos** a la última casilla de la segunda barra (12). **J** reemplaza a **Shift + X** y **V** sigue controlando el mapa. Si ya tenías la montura en esa casilla, dejala ahí.
 
 La beta 8 incluye la cámara elegida en las pruebas de juego. Para conservar el archivo exacto, Orbita.exe mantiene la versión interna 0.2.0.0. Consultá la [huella del ejecutable](camera/LEEME.md). Puede verse brevemente el puntero al cambiar de vista.
 
