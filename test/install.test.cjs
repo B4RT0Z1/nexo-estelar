@@ -7,7 +7,7 @@ test('Distintas carpetas de una biblioteca Steam y detección de idioma',t=>{
  const root=path.join(common,'Star Wars - The Old Republic'),assets=path.join(root,'Assets')
  const acf=path.join(apps,'appmanifest_1286830.acf')
  fs.mkdirSync(assets,{recursive:true})
- fs.writeFileSync(acf,'"appid" "1286830" "buildid" "27318942" "StateFlags" "4" "language" "french"')
+ fs.writeFileSync(acf,'"appid" "1286830" "buildid" "27460006" "StateFlags" "4" "language" "french"')
  for(const p of [tmp,apps,common,root,assets]){
   assert.equal(mgr.normalize(p),root)
   assert.equal(mgr.reason(mgr.inspect(p,tmp)),'english')

@@ -35,7 +35,7 @@ async function verify(dict,buf,locale){
    const r=map.get(id)
    if(r){
     assert.equal(c.sha(s),r.sha256);assert.equal(v,r.text)
-    c.validar(s,v)
+    c.validar(s,v,id,locale)
     assert(!/▁|<unk>|\uFFFD/.test(v))
     map.delete(id)
    }else assert.equal(s,v)

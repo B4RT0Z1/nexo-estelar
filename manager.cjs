@@ -4,7 +4,7 @@ const manifest='appmanifest_1286830.acf'
 const filename='swtor_en-us_global_1.tor'
 const rootName='Star Wars - The Old Republic'
 const hash=file=>sha(fs.readFileSync(file))
-const buildId='27318942'
+const buildId='27460006'
 function normalize(input){
   if(!input||!path.isAbsolute(input))return ''
   const p=path.normalize(input),name=path.basename(p).toLowerCase()

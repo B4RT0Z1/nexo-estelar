@@ -10,8 +10,8 @@ Empezá por [bienvenida](https://discord.com/channels/1582491871660220428/158249
 - **busco-grupo** para partidas. Por ejemplo, «Star Forge · Imperio · historia · martes 21 h Argentina · faltan dos · voz opcional».
 - **clanes-guildas** para organizar un clan. Abrí un hilo con el nombre y agregá servidor, facción, idioma, horarios, requisitos y cómo contactar al grupo. La creación del gremio dentro del juego se coordina por separado.
 - **Cantina** para charlar, dos salas para grupos de cuatro y una de dieciséis para operaciones.
-- Para problemas con la v12, usá [reportes-ajuda](https://discord.com/channels/1582491871660220428/1582600450669158460). Para revisar frases, usá [revision-revisao](https://discord.com/channels/1582491871660220428/1582600453697437867).
-- Para problemas com a v12, use [reportes-ajuda](https://discord.com/channels/1582491871660220428/1582600450669158460). Para revisar textos, use [revision-revisao](https://discord.com/channels/1582491871660220428/1582600453697437867).
+- Para problemas con la v16, usá [reportes-ajuda](https://discord.com/channels/1582491871660220428/1582600450669158460). Para revisar frases, usá [revision-revisao](https://discord.com/channels/1582491871660220428/1582600453697437867).
+- Para problemas com a v16, use [reportes-ajuda](https://discord.com/channels/1582491871660220428/1582600450669158460). Para revisar textos, use [revision-revisao](https://discord.com/channels/1582491871660220428/1582600453697437867).
 
 ## Roles de la comunidad · Cargos da comunidade
 
