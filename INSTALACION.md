@@ -1,8 +1,12 @@
 # Cómo instalar el traductor de Nexo Estelar
 
-**Beta 10 para SWTOR de Steam en Windows x64 · Compilación 27460006.** Los textos v16 están disponibles en español latino y portugués de Brasil para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
+**Beta 10 para SWTOR de Steam en Windows x64 · Compilación 27460006.** Los textos v18 están disponibles en español latino y portugués de Brasil para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
 
-**Si tenés la beta 9 o una anterior, instalá la [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) una vez.** Elegí la misma edición que ya usás. Incluye español latino y portugués de Brasil v16.
+[Textos v18](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v18) · La v18 corrige 3.139 entradas de diálogo en español latino respecto de la v16, entre ellas respuestas, términos de combate y cifras. El paquete de portugués de Brasil pasa a v18 con los mismos textos de la v16.
+
+**Si ya tenés la beta 10, no necesitás reinstalarla.** Cerrá SWTOR y su iniciador. Con internet, volvé a abrir Nexo. Si activaste las actualizaciones automáticas, esperá a que terminen. Para hacerlo manualmente, elegí el idioma en **Traductor**, pulsá **Actualizar textos**, esperá a ver **v18** y confirmá **Aplicar idioma**. Verificá que el idioma instalado sea el elegido antes de jugar.
+
+**Si tenés la beta 9 o una anterior, instalá la [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) una vez.** Elegí la misma edición que ya usás. El instalador incluye la v16. Actualizá los textos con internet para recibir la v18.
 
 ## Cómo activar las actualizaciones automáticas
 
@@ -24,8 +28,8 @@ Si todavía no publicamos un paquete compatible, dejá los archivos como están 
 3. En [las publicaciones de Nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) buscá la versión de la aplicación para Windows. Descargá **un solo instalador**. Elegí **Nexo-Traductor** si solo querés los textos o **Nexo-Estelar** si también querés Órbita. El ZIP de código fuente, el perfil de controles y los archivos .nexo no son instaladores. Verificá el archivo con la huella SHA-256 de esa versión. Mantené el antivirus activo. Si hay una alerta, detenete y avisá a soporte.
 4. Ejecutá el instalador. Dejá la carpeta predeterminada de la aplicación. Al terminar, abrí **Nexo** y entrá en **Traductor**.
 5. Si no reconoce la carpeta del juego, en Steam hacé clic derecho sobre SWTOR → **Administrar → Explorar archivos locales**. En Nexo pulsá **Elegir carpeta** y elegí esa misma carpeta, la que contiene **Assets**. La ruta suele terminar en `steamapps\common\Star Wars - The Old Republic`.
-6. Con **Original de Steam** o **Idioma instalado**, elegí la tarjeta central **Español** o **Português**. Con la v16 seleccionada, pulsá **Aplicar idioma** y confirmá. El selector superior solo cambia el idioma de Nexo.
-7. Esperá a ver **Idioma instalado**. Abrí SWTOR desde Steam y comprobá el botón de la pantalla de personajes. Para español debe decir **JUGAR** (es-419 · v16) y para portugués **JOGAR** (pt-BR · v16). Activá los subtítulos en Preferencias para leer los diálogos.
+6. Con **Original de Steam** o **Idioma instalado**, elegí la tarjeta central **Español** o **Português**. Pulsá **Actualizar textos**, esperá a ver la v18, pulsá **Aplicar idioma** y confirmá. El selector superior solo cambia el idioma de Nexo.
+7. Esperá a ver **Idioma instalado**. Abrí SWTOR desde Steam y comprobá el botón de la pantalla de personajes. Para español debe decir **JUGAR** (es-419 · v18) y para portugués **JOGAR** (pt-BR · v18). Activá los subtítulos en Preferencias para leer los diálogos.
 
 Para probar portugués, jugá una misión con subtítulos. Si una respuesta no coincide con lo que dice tu personaje, compartí la clase, el planeta, la misión, quién habla y una captura sin datos personales en **#traducciones-traducoes** de [Discord](https://discord.gg/MxvPc3C4P).
 

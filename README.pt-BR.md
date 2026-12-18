@@ -4,9 +4,13 @@
 
 Ferramentas gratuitas para *Star Wars: The Old Republic* na Steam para Windows x64.
 
-> **Beta 10 para SWTOR da Steam no Windows x64 · Versão 27460006.** Os textos v16 estão disponíveis em português do Brasil e espanhol latino-americano para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
+> **Beta 10 para SWTOR da Steam no Windows x64 · Versão 27460006.** Os textos v18 estão disponíveis em português do Brasil e espanhol latino-americano para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
 
-**Se você usa a beta 9 ou uma versão anterior, instale a [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) uma vez.** Escolha a mesma edição que já usa. Inclui espanhol latino-americano e português do Brasil v16.
+[Textos v18](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v18) · A v18 corrige 3.139 entradas de diálogo em espanhol latino-americano em relação à v16, incluindo respostas, termos de combate e números. O pacote em português do Brasil passa para a v18 com os mesmos textos da v16.
+
+**Se você já usa a beta 10, não precisa reinstalá-la.** Feche o SWTOR e o inicializador. Com acesso à internet, abra o Nexo novamente. Se ativou as atualizações automáticas, aguarde a conclusão. Para atualizar manualmente, escolha o idioma em **Tradutor**, clique em **Atualizar textos**, aguarde a **v18** e confirme em **Aplicar idioma**. Confira o idioma instalado antes de jogar.
+
+**Se você usa a beta 9 ou uma versão anterior, instale a [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) uma vez.** Escolha a mesma edição que já usa. O instalador inclui a v16. Atualize os textos pela internet para receber a v18.
 
 ## Como ativar as atualizações automáticas
 
@@ -35,7 +39,7 @@ Esta versão está sem assinatura do Windows. Mantenha o antivírus ativo. Se ho
 
 1. Comece com o SWTOR original em inglês da Steam, versão 27460006. Aguarde o fim dos downloads e feche o jogo, o inicializador e outros tradutores.
 2. Troque o idioma do aplicativo no canto superior direito. Abra **Tradutor**. Se necessário, clique em **Escolher pasta** e selecione `steamapps\common\Star Wars - The Old Republic`.
-3. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela. Clique em **Atualizar textos**, aguarde a v16, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v16) e em espanhol **JUGAR** (es-419 · v16). Ative as legendas nas preferências do jogo para ler os diálogos.
+3. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela. Clique em **Atualizar textos**, aguarde a v18, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v18) e em espanhol **JUGAR** (es-419 · v18). Ative as legendas nas preferências do jogo para ler os diálogos.
 4. Para desfazer, feche o jogo e selecione **Restaurar inglês** na mesma edição. Faça isso antes de desinstalar, trocar de edição ou atualizar o jogo, sempre que possível.
 
 Se a versão mudou, aguarde um pacote compatível. Arquivos desconhecidos são preservados. Se aparecerem códigos `loc:`, saia e restaure o inglês. Depois de uma atualização, evite copiar arquivos antigos. A verificação de integridade da Steam pode substituir modificações locais. Os pacotes do tradutor são locais. A beta consulta o GitHub para buscar pacotes assinados. Para aplicá-los, feche o jogo e clique em Aplicar idioma.
