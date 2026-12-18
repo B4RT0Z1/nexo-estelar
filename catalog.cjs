@@ -1,5 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),z=require('node:zlib')
 const {sha,original}=require('./compiler.cjs')
+const {buildId}=require('./manager.cjs')
 const languages=['es-419','pt-BR']
 const accept=(value,message)=>{if(!value)throw Error(message)}
 function sign(payload,key){
@@ -13,7 +14,13 @@ function verify(buf,key,locale){
     crypto.verify(null,body,key,buf.subarray(0,64)),'signature')
   const p=JSON.parse(z.gunzipSync(body,{maxOutputLength:410000000}))
   accept(p.schema===1 && languages.includes(p.locale) && p.locale===locale,'language')
-  accept(p.source===original && Number.isSafeInteger(p.version) && p.version>1,'version')
+  accept(Number.isSafeInteger(p.version) && p.version>1,'version')
+  if(p.build===undefined)accept(p.source===original,'version')
+  else {
+    accept(typeof p.build==='string' && /^\d{1,14}$/.test(p.build) && typeof p.source==='string' && /^[0-9a-f]{64}$/.test(p.source),'version')
+    if(p.build===buildId)accept(p.source===original,'version')
+  }
+  accept(!Object.hasOwn(p,'localFile'),'format')
   accept(typeof p.text==='string' && /^[0-9a-f]{64}$/.test(p.output) && p.text.trim(),'format')
   return p
 }
@@ -24,17 +31,22 @@ function get(dir,cfg,locale){
   return {version:1,source:original,locale,text:fs.readFileSync(path.join(__dirname,'packs',locale+'.jsonl'),'utf8')}
 }
 const verified=new Map()
-function current(dir,cfg,locale){
+function cacheFile(dir,locale,build){
+  accept(languages.includes(locale)&&typeof build==='string'&&/^\d{1,14}$/.test(build),'version')
+  return path.join(dir,locale+(build===buildId?'':'-'+build)+'.nexo')
+}
+function current(dir,cfg,locale,build=buildId){
   accept(languages.includes(locale),'language')
   const meta=cfg.bundles?.[locale]
-  const name=path.join(dir,locale+'.nexo')
+  const name=cacheFile(dir,locale,build)
   if(cfg.publicKey&&fs.existsSync(name)){
     const st=fs.statSync(name)
     const token=name+'|'+cfg.publicKey+'|'+st.size+'|'+st.mtimeMs+'|'+st.ctimeMs
     if(!verified.has(token)){
       verified.clear()
       try{
-        const v=get(dir,cfg,locale)
+        const v=verify(fs.readFileSync(name),cfg.publicKey,locale)
+        accept((v.build??buildId)===build,'version')
         v.count=(v.text.match(/\n/g)||[]).length+Number(!v.text.endsWith('\n'))
         verified.set(token,v)
       }catch{verified.set(token,null)}
@@ -42,16 +54,17 @@ function current(dir,cfg,locale){
     const v=verified.get(token)
     if(v&&v.version>(meta?.version||1))return v
   }
+  if(build!==buildId)return null
   if(!meta)return get(dir,{},locale)
   accept(meta.source===original&&Number.isSafeInteger(meta.count)&&meta.count>0&&meta.version>1,'version')
   return {...meta,locale,localFile:path.join(__dirname,'packs',locale+'.jsonl')}
 }
-async function update(dir,cfg,locale){
+async function update(dir,cfg,locale,build=buildId){
   accept(languages.includes(locale),'language')
   if(!cfg.repository || !cfg.publicKey)return 'offline'
   accept(/^[\w-]+\/[\w.-]+$/.test(cfg.repository),'repo')
-  const file=path.join(dir,locale+'.nexo')
-  const local=current(dir,cfg,locale).version
+  const file=cacheFile(dir,locale,build)
+  const local=current(dir,cfg,locale,build)?.version??cfg.bundles?.[locale]?.version??1
   let url=new URL('https://github.com/'+cfg.repository+'/releases/latest/download/'+locale+'.nexo')
   for(let n=0;n<4;n++){
     accept(url.protocol==='https:' && ['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com'].includes(url.hostname),'host')
@@ -64,6 +77,7 @@ async function update(dir,cfg,locale){
     let size=0,blocks=[]
     for await(const chunk of r.body){size+=chunk.length;accept(size<120000000,'size');blocks.push(chunk)}
     const buf=Buffer.concat(blocks),p=verify(buf,cfg.publicKey,locale)
+    if((p.build??buildId)!==build)return 'version'
     if(p.version<=local)return 'latest'
     const tmp=file+'.'+crypto.randomUUID()
     fs.writeFileSync(tmp,buf,{flag:'wx'})

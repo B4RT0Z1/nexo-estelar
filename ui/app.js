@@ -78,13 +78,22 @@ function render(){
   if(s.error&&notice&&!busy)element('p',notice,'warn info',body)
   if(s.installed?.locale===lang&&s.installed.version<s.version)element('p',L.downloaded,'warn info',body)
   const foot=element('div','','actions',body)
-  btn(foot,L.install,()=>confirmChoice('install'),'primary').disabled=!['ready','active'].includes(why)
+  btn(foot,L.install,()=>confirmChoice('install'),'primary').disabled=s.compatible===false||!['ready','active'].includes(why)
   btn(foot,L.restore,()=>confirmChoice('restore')).disabled=why!=='active'
-  element('p',s.version===1?t('Demo · 41 textos de menú · Historia en inglés','Demo · 41 textos de menu · História em inglês'):t('Beta · ','Beta · ')+(s.count||0).toLocaleString(locale)+' '+t('textos modificados','textos alterados')+' · v'+s.version,'',foot)
+  if(s.connected){
+    const row=element('label','','row',body)
+    const check=document.createElement('input')
+    check.type='checkbox';check.checked=!!s.automatic
+    check.disabled=busy||(!s.automatic&&(why!=='active'||s.installed?.locale!==lang||!s.compatible||s.version===1))
+    check.onchange=()=>run(check.checked?'autoOn':'autoOff')
+    row.append(check,document.createTextNode(t('Actualizar y aplicar al abrir Nexo con el juego cerrado','Atualizar e aplicar ao abrir o Nexo com o jogo fechado')+(s.automatic?' · '+s.automatic:'')))
+  }
+  if(s.compatible===false)element('p',t('Esperando un paquete compatible con esta versión de Steam.','Aguardando um pacote compatível com esta versão da Steam.'),'warn',foot)
+  else element('p',s.version===1?t('Demo · 41 textos de menú · Historia en inglés','Demo · 41 textos de menu · História em inglês'):t('Beta · ','Beta · ')+(s.count||0).toLocaleString(locale)+' '+t('textos modificados','textos alterados')+' · v'+s.version,'',foot)
   const details=element('details','','help',body)
   element('summary',t('Cómo instalar y comprobar el idioma','Como instalar e conferir o idioma'),'',details)
   for(const tip of [t('1. Usá SWTOR en inglés en Steam. Esperá a que terminen las descargas.','1. Use o SWTOR em inglês na Steam. Aguarde o fim dos downloads.'),t('2. En Steam, Administrar → Explorar archivos locales. Elegí esa misma carpeta en Nexo.','2. Na Steam, Gerenciar → Explorar arquivos locais. Escolha essa mesma pasta no Nexo.'),t('3. El selector superior cambia esta ventana. Para el juego, elegí la tarjeta, pulsá Aplicar idioma y confirmá.','3. O seletor superior muda esta janela. Para o jogo, escolha o cartão, clique em Aplicar idioma e confirme.'),t('4. Esperá «Idioma instalado». Iniciá desde Steam. En la selección de personaje buscá JUGAR o JOGAR.','4. Aguarde «Idioma instalado». Inicie pela Steam. Na seleção de personagem procure JOGAR ou JUGAR.')])element('p',tip,'',details)
-  if(s.connected)element('p',t('Al abrir Nexo se buscan textos firmados. Si hay una versión nueva, aplicala con el juego cerrado.','Ao abrir o Nexo, ele procura textos assinados. Se houver uma nova versão, aplique com o jogo fechado.'),'',details)
+  if(s.connected)element('p',t('Una vez instalado el idioma, podés activar la casilla para aplicarlo automáticamente al abrir Nexo. Restaurar inglés desactiva la opción.','Depois de instalar o idioma, marque a opção para aplicá-lo automaticamente ao abrir o Nexo. Restaurar o inglês desativa a opção.'),'',details)
   if(s.version>1){
    element('p',t('Traducción automática con correcciones manuales. Todavía puede haber errores y frases en inglés.','Tradução automática com correções manuais. Ainda pode haver erros e frases em inglês.'),'',details)
    const help=element('div','','row',details)
@@ -128,7 +137,7 @@ function confirmChoice(action){
 let checking=false
 async function run(action){
  if(busy)return
- busy=true;checking=action==='update';render()
+ busy=true;checking=action==='update'||(action==='startup'&&!state.automatic);render()
  try{
   const x=await window.nexo.run(action,lang)
   if(x.status||!x.error)state=x
@@ -139,4 +148,7 @@ async function run(action){
  finally{busy=false;render()}
 }
 $('locale').onchange=e=>{locale=e.target.value;localStorage.ui=locale;notice='';render()}
-run('state').then(()=>{if(state.connected)run('update')})
+run('state').then(()=>{
+ if(state.automatic){lang=state.automatic;localStorage.lang=lang}
+ if(state.connected)run('startup')
+})

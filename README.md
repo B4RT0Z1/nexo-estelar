@@ -4,22 +4,29 @@
 
 Herramientas gratuitas para jugar a *Star Wars: The Old Republic* en Windows x64 con Steam. Podés usar la cámara Órbita, el traductor o los dos.
 
-> **Beta 9 para SWTOR de Steam en Windows x64 · Compilación 27460006.** Los textos v16 están disponibles en español latino y portugués de Brasil para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
+> **Beta 10 para SWTOR de Steam en Windows x64 · Compilación 27460006.** Los textos v16 están disponibles en español latino y portugués de Brasil para diálogos, misiones, habilidades y menús. Las voces se conservan. El portugués pasó las pruebas de archivos y necesita revisión de la comunidad dentro del juego. Hay traducción automática con revisión parcial. Pueden quedar errores de sentido y frases en inglés.
 
-**Si tenés la beta 8 o una anterior, descargá la [beta 9](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v16) una vez.** Steam cambió el archivo de idioma. El botón Actualizar textos de la versión anterior no alcanza. Los dos instaladores incluyen los textos v16 de ambos idiomas.
+**Si tenés la beta 9 o una anterior, instalá la [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) una vez.** Elegí la misma edición que ya usás. Incluye español latino y portugués de Brasil v16.
 
-Dejá que Steam termine la actualización. Si el juego ya volvió al inglés, instalá la misma edición de Nexo y elegí **Traductor → Español → Aplicar idioma**. Nunca copies un respaldo de otra compilación. Si Nexo indica archivos desconocidos, guardá tus modificaciones y verificá la integridad del juego en Steam.
+## Cómo activar las actualizaciones automáticas
+
+1. Dejá SWTOR en inglés en Steam. Esperá a que termine la descarga y cerrá el juego y el iniciador.
+2. Abrí **Traductor** en Nexo. Elegí el idioma en la tarjeta central. Si ya figura **Idioma instalado** para ese idioma, pasá al paso 3. Si no, pulsá **Aplicar idioma**, confirmá y esperá a que termine.
+3. Debajo de los botones, marcá **Actualizar y aplicar al abrir Nexo con el juego cerrado**. Si la casilla está deshabilitada, comprobá que la tarjeta elegida coincida con el idioma instalado. La opción se guarda para esa carpeta de SWTOR.
+4. Después de cada parche de Steam, **abrí Nexo antes de jugar**. Si ya estaba abierto, cerralo y volvé a abrirlo. Con conexión a internet, Nexo busca un paquete firmado compatible y lo aplica si hace falta. Esperá a que termine antes de abrir SWTOR.
+
+Si todavía no publicamos un paquete compatible, dejá los archivos como están y volvé a abrir Nexo más adelante. No copies respaldos de otro parche. Para desactivar la opción, desmarcá la casilla. **Restaurar inglés** o cambiar de carpeta también la desactiva. Solo se actualizan los textos. Los cambios en la app, en Órbita o en el formato del juego pueden requerir otro instalador.
 
 ![Vista de la aplicación con una biblioteca de Steam de ejemplo](vista.png)
 
 ## Elegí una descarga
 
-Los dos instaladores de la [beta 9](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v16) incluyen ambos idiomas. Elegí uno. El ZIP de [código fuente](DESARROLLO.md) requiere compilación.
+Los dos instaladores de la [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) incluyen ambos idiomas. Elegí uno. El ZIP de [código fuente](DESARROLLO.md) requiere compilación.
 
 | Quiero usar | Archivo | Primer paso |
 | --- | --- | --- |
-| Traductor y cámara opcional | [Nexo-Estelar-0.3.0-beta.9-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/idiomas-v16/Nexo-Estelar-0.3.0-beta.9-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
-| Solo el traductor | [Nexo-Traductor-0.3.0-beta.9-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/idiomas-v16/Nexo-Traductor-0.3.0-beta.9-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
+| Traductor y cámara opcional | [Nexo-Estelar-0.3.0-beta.10-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.3.0-beta.10/Nexo-Estelar-0.3.0-beta.10-Windows.exe) | Ejecutá el instalador y abrí Nexo Estelar. |
+| Solo el traductor | [Nexo-Traductor-0.3.0-beta.10-Windows.exe](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.3.0-beta.10/Nexo-Traductor-0.3.0-beta.10-Windows.exe) | Abrí Nexo Traductor después de instalarlo. |
 | Solo Órbita | [Orbita-0.2.1-Windows.zip](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.2.1/Orbita-0.2.1-Windows.zip) | Extraé todo y abrí `Orbita.exe` dentro de la carpeta. |
 
 Esta versión no tiene firma de Windows. Mantené el antivirus activo. Si hay una detección, no ejecutes el archivo ni crees una excepción. Informá la alerta en soporte. Verificá su procedencia y [SHA-256](SHA256SUMS.txt) antes de abrirlos. Son herramientas no oficiales. Revisá el [acuerdo de SWTOR](https://www.swtor.com/legalnotices/euala/) antes de modificar archivos o usar controles externos.
@@ -41,7 +48,7 @@ Esta versión no tiene firma de Windows. Mantené el antivirus activo. Si hay un
 
 Aplicá **ORBITA** y arrastrá tu vehículo desde **P → Vehículos** a la última casilla de la segunda barra (12). **J** reemplaza a **Shift + X** y **V** sigue controlando el mapa. Si ya tenías la montura en esa casilla, dejala ahí.
 
-La beta 9 incluye la cámara elegida en las pruebas de juego. Para conservar el archivo exacto, Orbita.exe mantiene la versión interna 0.2.0.0. Consultá la [huella del ejecutable](camera/LEEME.md). Puede verse brevemente el puntero al cambiar de vista.
+La beta 10 incluye la cámara elegida en las pruebas de juego. Para conservar el archivo exacto, Orbita.exe mantiene la versión interna 0.2.0.0. Consultá la [huella del ejecutable](camera/LEEME.md). Puede verse brevemente el puntero al cambiar de vista.
 
 Órbita usa el motor propio de Nexo Estelar para Windows 10/11 x64 con .NET Framework 4.8. Cerrá otras cámaras con Ctrl + F12. En la edición completa, elegí **Cámara Órbita → Iniciar Órbita**. En la versión independiente, abrí `Orbita.exe`. En SWTOR, elegí pantalla completa en ventana. Asigná **Shift + T** a seleccionar el enemigo del centro y **1** a la primera habilidad. Órbita deja tus atajos intactos.
 
@@ -62,7 +69,7 @@ Para probar portugués, jugá una misión con subtítulos. Si una respuesta no c
 
 En [Discord](https://discord.gg/MxvPc3C4P) podés buscar grupo, presentar tu clan y ayudar con las traducciones. Para reportar errores incluí versión, idioma y pasos para reproducirlos. Ocultá datos personales. [Guía de organización del servidor](discord/README.md).
 
-El traductor trabaja con paquetes locales. El [proceso de actualización](MANTENIMIENTO.md) separa los textos nuevos o cambiados, permite preparar borradores y requiere revisión. La beta 9 comprueba si hay textos firmados nuevos al abrirse. Para instalarlos, cerrá el juego y pulsá **Aplicar idioma**. Una versión desconocida del juego bloquea la aplicación del parche.
+El traductor trabaja con paquetes locales. El [proceso de actualización](MANTENIMIENTO.md) separa los textos nuevos o cambiados, permite preparar borradores y requiere revisión. Con la casilla activada, Nexo comprueba y aplica los textos compatibles al abrirse.
 
 ## Apoyar el proyecto
 

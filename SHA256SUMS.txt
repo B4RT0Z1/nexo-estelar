@@ -1,6 +1,6 @@
-a164ac430490a9a828aafefef32410fa287d098067d65a6f234744aeed159d13  Nexo-Estelar-0.3.0-beta.9-Windows.exe
-3e1566b4f753cbc5e4b7bc4f1c758303252f9e15e21f4a6ffa96e215140df8e0  Nexo-Traductor-0.3.0-beta.9-Windows.exe
+8e62a4c4027e2558fde2f5fa139d7beb3aba3341c496ab4e72e78bcf10845aba  Nexo-Estelar-0.3.0-beta.10-Windows.exe
+8175fd86b36c680407032bbf7bb9d29ca1fb3d9b0edc51bcdca87db4506bbb26  Nexo-Traductor-0.3.0-beta.10-Windows.exe
 a4a733cee8e0094a2042abfb156715a99140d206e269ce76ca820708701830e9  es-419.nexo
 b25dda50a5135e49842318b90798c0c01143ad9b5fa1da3c9c833f44f465cb4e  pt-BR.nexo
-216eda975fd711e44c9917fb1527b2708e61b3b166287a397a84e82fa8fff617  GUIA-JUGADORES.md
-7fb51de7d4fbda9bb53761bfdfff7e46bac0f2ce36dfe55b69debc1f42b866ef  GUIA-JOGADORES.md
+f5f5b4c9ed85957b0ce6b64aa4bdedbba8633c7ea310207d8eb31ace1f12bbb8  GUIA-JUGADORES.md
+8bf8ab5c6ee92ee9ccef68c2e009b1ccb9389e328d3f147270016eb11eab654f  GUIA-JOGADORES.md

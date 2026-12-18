@@ -1,14 +1,14 @@
-## Compilar la beta 9 con español v16 y portugués v16
+## Compilar la beta 10 con español v16 y portugués v16
 
-El repositorio contiene las muestras de 41 entradas para desarrollo. Para reproducir los instaladores con los diccionarios de la beta, descargá [es-419.nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/download/idiomas-v16/es-419.nexo) y [pt-BR.nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/download/idiomas-v16/pt-BR.nexo) en la raíz del proyecto. Usá Node 24.17 y Windows x64. Guardá una copia del archivo original en inglés de Steam, compilación 27460006, como `private/original.tor`. Los comandos verifican la firma, el diccionario y el resultado en una biblioteca de prueba. Usá carpetas de salida nuevas.
+El repositorio contiene las muestras de 41 entradas para desarrollo. Para reproducir los instaladores con los diccionarios de la beta, descargá [es-419.nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.3.0-beta.10/es-419.nexo) y [pt-BR.nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/download/v0.3.0-beta.10/pt-BR.nexo) en la raíz del proyecto. Usá Node 24.17 y Windows x64. Guardá una copia del archivo original en inglés de Steam, compilación 27460006, como `private/original.tor`. Los comandos verifican la firma, el diccionario y el resultado en una biblioteca de prueba. Usá carpetas de salida nuevas.
 
 ~~~powershell
 node tools/unpack-es.cjs es-419.nexo private/idiomas
 node tools/unpack-es.cjs pt-BR.nexo private/idiomas pt-BR
 node tools/qa.cjs private/original.tor private/ensayo private/idiomas private/binarios
 .\camera\Compilar.cmd
-node tools/stage.cjs private/idiomas private/ensayo/report.json ../nexo-beta9 camera/Orbita.exe 0.3.0-beta.9 16 16
-Set-Location ../nexo-beta9
+node tools/stage.cjs private/idiomas private/ensayo/report.json ../nexo-beta10 camera/Orbita.exe 0.3.0-beta.10 16 16
+Set-Location ../nexo-beta10
 npm.cmd ci
 node node_modules/electron/install.js
 node tools/build.cjs translator
@@ -46,4 +46,4 @@ En config.json, donations.paypal admite un enlace HTTPS de PayPal o PayPal.Me, d
 
 ## Versionado de Órbita
 
-La beta 9 de Nexo Estelar distribuye el ejecutable probado de Órbita 0.2.0.0. Su huella está en camera/LEEME.md. Compilar de nuevo puede producir un binario con una huella distinta. La cámara usa C# y las bibliotecas de Windows y .NET Framework. El instalador usa Electron y NSIS.
+La beta 10 de Nexo Estelar distribuye el ejecutable probado de Órbita 0.2.0.0. Su huella está en camera/LEEME.md. Compilar de nuevo puede producir un binario con una huella distinta. La cámara usa C# y las bibliotecas de Windows y .NET Framework. El instalador usa Electron y NSIS.

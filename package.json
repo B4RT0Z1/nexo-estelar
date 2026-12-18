@@ -3,7 +3,7 @@
   "productName": "Nexo Estelar",
   "description": "Gestor comunitario de idiomas para SWTOR en Steam",
   "author": "Nexo Estelar",
-  "version": "0.3.0-beta.9",
+  "version": "0.3.0-beta.10",
   "private": true,
   "main": "main.cjs",
   "scripts": {

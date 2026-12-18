@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto')
-const {original,sha}=require('./compiler.cjs')
+const {original:bundledSource,sha}=require('./compiler.cjs')
 const manifest='appmanifest_1286830.acf'
 const filename='swtor_en-us_global_1.tor'
 const rootName='Star Wars - The Old Republic'
@@ -39,7 +39,8 @@ function closed(root){
       {env:{...process.env,NEXO_ROOT:path.resolve(root)+path.sep},windowsHide:true,timeout:15000})
   }catch(e){throw Error(e.status===23?'running':'processCheck')}
 }
-function inspect(input,dir){
+function inspect(input,dir,profile){
+  const original=profile?.source??bundledSource
   const root=normalize(input)
   const file=path.join(root,'Assets',filename), acf=path.join(root,'..','..',manifest)
   if(!root||path.basename(root).toLowerCase()!==rootName.toLowerCase()||!fs.existsSync(acf))return {status:'missing'}
@@ -52,24 +53,27 @@ function inspect(input,dir){
   const current=hash(file), backup=path.join(dir,original+'.bin')
   let history=[]
   try{const h=JSON.parse(fs.readFileSync(path.join(dir,'history.json'),'utf8'));if(Array.isArray(h))history=h}catch{}
-  const installed=history.find(x=>x?.hash===current)
+  const installed=history.find(x=>x?.hash===current && (x.source??bundledSource)===original)
   const valid=fs.existsSync(backup)&&hash(backup)===original
   const status=current===original?(fs.existsSync(backup)&&!valid?'backup':'ready'):installed?(valid?'active':'backup'):'foreign'
-  return {status,build,idle,installed,file,backup,current,history,root}
+  return {expectedBuild:profile?.build??buildId,status,build,idle,installed,file,backup,current,history,root}
 }
 function reason(s){
   if(s.status==='missing')return 'missing'
   if(!s.idle)return 'busy'
-  if(s.build!==buildId)return 'version'
+  if(s.build!==(s.expectedBuild??buildId))return 'version'
   return s.status
 }
 function friendly(e){
   return ({EACCES:'permission',EPERM:'permission',EROFS:'permission',ENOSPC:'disk',EBUSY:'running',EMFILE:'resources',ENOMEM:'resources'})[e.code]||e.message
 }
-async function apply(root,dir,pack,compile,guard=closed){
+async function apply(root,dir,pack,compile,guard=closed,profile){
+  const original=profile?.source??bundledSource
+  if(!/^[0-9a-f]{64}$/.test(original))throw Error('version')
+  if(profile && pack && (pack.build!==profile.build || !pack.output))throw Error('version')
   root=normalize(root)
   guard(root)
-  const s=inspect(root,dir)
+  const s=inspect(root,dir,profile)
   if(s.status==='foreign'&&!s.build)throw Error('foreign')
   if(!['ready','active'].includes(reason(s)))throw Error(reason(s))
   if(pack && pack.source!==original)throw Error('version')
@@ -83,18 +87,18 @@ async function apply(root,dir,pack,compile,guard=closed){
       if(pack.localFile){
         if(hash(pack.localFile)!==pack.digest)throw Error('mismatch')
       }else fs.writeFileSync(dict,pack.text)
-      await compile([s.backup,pack.localFile||dict,out,pack.locale])
+      await compile([s.backup,pack.localFile||dict,out,pack.locale,original])
     }
     const target=pack?out:s.backup, expected=pack?hash(out):original
     if(pack?.output && expected!==pack.output)throw Error('mismatch')
     fs.copyFileSync(target,near,fs.constants.COPYFILE_EXCL)
     if(hash(near)!==expected)throw Error('mismatch')
     guard(root)
-    const now=inspect(root,dir)
+    const now=inspect(root,dir,profile)
     if(reason(now)!==s.status||now.current!==s.current||now.build!==s.build)throw Error('busy')
     if(pack){
       const h=path.join(dir,'history.json')
-      fs.writeFileSync(h+'.new',JSON.stringify([{hash:expected,locale:pack.locale,version:pack.version},...s.history].slice(0,100)))
+      fs.writeFileSync(h+'.new',JSON.stringify([{hash:expected,source:original,locale:pack.locale,version:pack.version},...s.history].slice(0,100)))
       fs.renameSync(h+'.new',h)
     }
     fs.renameSync(near,s.file)
