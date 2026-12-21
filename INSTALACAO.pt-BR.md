@@ -1,12 +1,12 @@
 # Como instalar o tradutor do Nexo Estelar
 
-**Beta 10 para SWTOR da Steam no Windows x64 · Versão 27460006.** Os textos v18 estão disponíveis em português do Brasil e espanhol latino-americano para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
+**Beta 10 para SWTOR da Steam no Windows x64 · Versão 27460006.** Os textos v19 estão disponíveis em português do Brasil e espanhol latino-americano para diálogos, missões, habilidades e menus. As vozes originais são mantidas. A tradução em português passou nos testes de arquivos e precisa da revisão da comunidade dentro do jogo. Usamos tradução automática com revisão parcial. Ainda pode haver erros de sentido e trechos em inglês.
 
-[Textos v18](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v18) · A v18 corrige 3.139 entradas de diálogo em espanhol latino-americano em relação à v16, incluindo respostas, termos de combate e números. O pacote em português do Brasil passa para a v18 com os mesmos textos da v16.
+[Textos v19](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/idiomas-v19) · Revisamos os nomes de inimigos e criaturas em vários planetas, incluindo os tuskens de Tatooine e os capangas da Troca em Nar Shaddaa. Também corrigimos diálogos, opções de resposta e objetivos de missão. O pacote passou nos testes de arquivos e ainda precisa de avaliação em jogo pela comunidade brasileira.
 
-**Se você já usa a beta 10, não precisa reinstalá-la.** Feche o SWTOR e o inicializador. Com acesso à internet, abra o Nexo novamente. Se ativou as atualizações automáticas, aguarde a conclusão. Para atualizar manualmente, escolha o idioma em **Tradutor**, clique em **Atualizar textos**, aguarde a **v18** e confirme em **Aplicar idioma**. Confira o idioma instalado antes de jogar.
+**Se você já usa a beta 10, não precisa reinstalá-la.** Feche o SWTOR e o inicializador. Com acesso à internet, abra o Nexo novamente. Se ativou as atualizações automáticas, aguarde a conclusão. Para atualizar manualmente, escolha o idioma em **Tradutor**, clique em **Atualizar textos**, aguarde a **v19** e confirme em **Aplicar idioma**. Confira o idioma instalado antes de jogar.
 
-**Se você usa a beta 9 ou uma versão anterior, instale a [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) uma vez.** Escolha a mesma edição que já usa. O instalador inclui a v16. Atualize os textos pela internet para receber a v18.
+**Se você usa a beta 9 ou uma versão anterior, instale a [beta 10](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10) uma vez.** Escolha a mesma edição que já usa. O instalador inclui a v16. Atualize os textos pela internet para receber a v19.
 
 ## Como ativar as atualizações automáticas
 
@@ -28,8 +28,8 @@ Se ainda não houver pacote compatível, mantenha os arquivos como estão e abra
 3. Nas [versões do Nexo](https://github.com/B4RT0Z1/nexo-estelar/releases/tag/v0.3.0-beta.10), procure o aplicativo para Windows. Baixe **um único instalador**. Escolha **Nexo-Traductor** para os textos ou **Nexo-Estelar** para incluir a Órbita. O ZIP de código-fonte, o perfil de controles e os arquivos .nexo não são instaladores. Confira o SHA-256 da versão. Mantenha o antivírus ativo. Se houver um alerta, pare e avise o suporte.
 4. Execute o instalador e mantenha a pasta padrão do aplicativo. Ao terminar, abra o **Nexo**. No canto superior, escolha **PT · BR** e entre em **Tradutor**.
 5. Se o jogo não for detectado, clique com o botão direito no SWTOR na Steam → **Gerenciar → Explorar arquivos locais**. No Nexo, clique em **Escolher pasta** e selecione a mesma pasta, que contém **Assets**. O caminho geralmente termina em `steamapps\common\Star Wars - The Old Republic`.
-6. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela. Clique em **Atualizar textos**, aguarde a v18, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo.
-7. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v18) e em espanhol **JUGAR** (es-419 · v18). Ative as legendas nas preferências do jogo para ler os diálogos.
+6. Quando aparecer **Original da Steam** ou **Idioma instalado**, selecione o cartão **Português** ou **Español** no centro da janela. Clique em **Atualizar textos**, aguarde a v19, clique em **Aplicar idioma** e confirme. O seletor superior só muda o idioma do Nexo.
+7. Aguarde **Idioma instalado**. Abra o SWTOR pela Steam e confira o botão na seleção de personagem. Em português deve aparecer **JOGAR** (pt-BR · v19) e em espanhol **JUGAR** (es-419 · v19). Ative as legendas nas preferências do jogo para ler os diálogos.
 
 **Ajude a revisar o português.** Jogue uma missão com legendas e compare as opções de resposta com as falas. Em **#traducciones-traducoes** no [Discord](https://discord.gg/MxvPc3C4P), informe classe, planeta, missão, quem fala e a frase. Se possível, sugira uma correção e envie uma captura sem dados pessoais. Se deu tudo certo, conte qual missão você testou.
 
