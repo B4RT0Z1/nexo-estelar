@@ -37,7 +37,8 @@ function cacheFile(dir,locale,build){
 }
 function current(dir,cfg,locale,build=buildId){
   accept(languages.includes(locale),'language')
-  const meta=cfg.bundles?.[locale]
+  const bundle=cfg.bundles?.[locale]
+  const meta=(bundle?.build??buildId)===build?bundle:null
   const name=cacheFile(dir,locale,build)
   if(cfg.publicKey&&fs.existsSync(name)){
     const st=fs.statSync(name)
@@ -54,17 +55,16 @@ function current(dir,cfg,locale,build=buildId){
     const v=verified.get(token)
     if(v&&v.version>(meta?.version||1))return v
   }
-  if(build!==buildId)return null
+  if(!meta&&build!==buildId)return null
   if(!meta)return get(dir,{},locale)
-  accept(meta.source===original&&Number.isSafeInteger(meta.count)&&meta.count>0&&meta.version>1,'version')
+  accept((build===buildId?meta.source===original:/^[a-f0-9]{64}$/.test(meta.source))&&Number.isSafeInteger(meta.count)&&meta.count>0&&meta.version>1,'version')
   return {...meta,locale,localFile:path.join(__dirname,'packs',locale+'.jsonl')}
 }
-async function update(dir,cfg,locale,build=buildId){
+async function update(dir,cfg,locale,build=buildId,compatible=()=>false,known=0){
   accept(languages.includes(locale),'language')
   if(!cfg.repository || !cfg.publicKey)return 'offline'
   accept(/^[\w-]+\/[\w.-]+$/.test(cfg.repository),'repo')
-  const file=cacheFile(dir,locale,build)
-  const local=current(dir,cfg,locale,build)?.version??cfg.bundles?.[locale]?.version??1
+  const local=Math.max(known,current(dir,cfg,locale,build)?.version??1)
   let url=new URL('https://github.com/'+cfg.repository+'/releases/latest/download/'+locale+'.nexo')
   for(let n=0;n<4;n++){
     accept(url.protocol==='https:' && ['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com'].includes(url.hostname),'host')
@@ -77,7 +77,10 @@ async function update(dir,cfg,locale,build=buildId){
     let size=0,blocks=[]
     for await(const chunk of r.body){size+=chunk.length;accept(size<120000000,'size');blocks.push(chunk)}
     const buf=Buffer.concat(blocks),p=verify(buf,cfg.publicKey,locale)
-    if((p.build??buildId)!==build)return 'version'
+    const declared=p.build??buildId
+    if(declared!==build&&!compatible(p))return 'version'
+    const file=cacheFile(dir,locale,declared)
+    if(p.version<=(current(dir,cfg,locale,declared)?.version??1))return 'latest'
     if(p.version<=local)return 'latest'
     const tmp=file+'.'+crypto.randomUUID()
     fs.writeFileSync(tmp,buf,{flag:'wx'})

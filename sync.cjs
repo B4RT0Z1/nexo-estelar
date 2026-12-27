@@ -16,22 +16,49 @@ function remember(root,dir,locale){
   fs.writeFileSync(file+'.new',JSON.stringify({root,locale}))
   fs.renameSync(file+'.new',file)
 }
+// A different Steam build is safe only with identical original bytes or
+// a recorded installation backed by that exact English archive.
+function matches(base,p){
+  if(!base.idle || !/^\d{1,14}$/.test(base.build) || !p?.output || !p.build)return false
+  if(base.current===p.source)return true
+  if(!base.history?.some(h=>h.hash===base.current&&h.source===p.source))return false
+  const backup=path.join(path.dirname(base.backup),p.source+'.bin')
+  return fs.existsSync(backup)&&require('./compiler.cjs').sha(fs.readFileSync(backup))===p.source
+}
+function choose(base,dir,cfg,locale){
+  const build=base.build||mgr.buildId
+  let best=cat.current(dir,cfg,locale,build)
+  if(!base.idle||!base.current)return best
+  const builds=new Set([cfg.bundles?.[locale]?.build])
+  for(const name of fs.readdirSync(dir)){
+    const m=/^(es-419|pt-BR)-(\d{1,14})\.nexo$/.exec(name)
+    if(m&&m[1]===locale)builds.add(m[2])
+  }
+  for(const id of builds){
+    if(!id||id===build)continue
+    const p=cat.current(dir,cfg,locale,id)
+    if(p&&p.version>(best?.version??0)&&matches(base,p))best={...p,build}
+  }
+  return best
+}
 function resolve(root,dir,cfg,locale){
   const base=mgr.inspect(root,dir)
-  const build=base.build||mgr.buildId
-  const pack=cat.current(dir,cfg,locale,build)
-  if(build===mgr.buildId)return {s:base,pack}
-  // Keep restoration available when the user selects a different language.
-  const verified=pack||cat.current(dir,cfg,cat.languages.find(l=>l!==locale),build)
-  if(!verified)return {s:base,pack:null}
+  const pack=choose(base,dir,cfg,locale)
+  const verified=pack||choose(base,dir,cfg,cat.languages.find(l=>l!==locale))
+  if(!verified?.build)return {s:base,pack}
   const profile={source:verified.source,build:verified.build}
-  return {s:mgr.inspect(root,dir,profile),pack,profile}
+  const s=mgr.inspect(root,dir,profile)
+  // A release can update compatibility without changing translated bytes.
+  if(s.status==='active'&&s.installed.locale===pack?.locale&&s.current===pack.output&&s.installed.version<pack.version)
+    s.installed={...s.installed,version:pack.version}
+  return {s,pack,profile}
 }
 async function refresh(root,dir,cfg,locale,compile,automatic=false,guard){
   const before=mgr.inspect(root,dir)
   const build=before.build||mgr.buildId
   let msg
-  try{msg=await cat.update(dir,cfg,locale,build)}
+  const known=choose(before,dir,cfg,locale)
+  try{msg=await cat.update(dir,cfg,locale,build,p=>matches(before,p),known?.version)}
   catch(e){return ['signature','version','language','format','size'].includes(e.message)?'invalidUpdate':'network'}
   if(!automatic||enabled(root,dir)!==locale||!['downloaded','latest'].includes(msg))return msg
   const {s,pack,profile}=resolve(root,dir,cfg,locale)
